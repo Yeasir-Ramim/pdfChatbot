@@ -1,0 +1,1523 @@
+{
+  "pdf_path": "data/Machine_Learning_Essentials.pdf",
+  "num_pages": 48,
+  "sections": [
+    {
+      "page": 1,
+      "section": "Niduslab Learning Series"
+    },
+    {
+      "page": 2,
+      "section": "Preface"
+    },
+    {
+      "page": 3,
+      "section": "Contents"
+    },
+    {
+      "page": 5,
+      "section": "Chapter 1: What Is Machine Learning?"
+    },
+    {
+      "page": 5,
+      "section": "1.1 Defining Machine Learning"
+    },
+    {
+      "page": 5,
+      "section": "1.2 Data, Features and Targets"
+    },
+    {
+      "page": 6,
+      "section": "1.3 Types of Learning"
+    },
+    {
+      "page": 7,
+      "section": "1.4 Learning and Generalisation"
+    },
+    {
+      "page": 7,
+      "section": "1.5 The Machine Learning Workflow"
+    },
+    {
+      "page": 8,
+      "section": "1.6 Parameters and Hyperparameters"
+    },
+    {
+      "page": 9,
+      "section": "Chapter 1: What Is Machine Learning? - Exercises"
+    },
+    {
+      "page": 10,
+      "section": "Chapter 2: Foundations: Data, Probability and Optimisation"
+    },
+    {
+      "page": 10,
+      "section": "2.1 Representing Data"
+    },
+    {
+      "page": 11,
+      "section": "2.2 Probability and Uncertainty"
+    },
+    {
+      "page": 12,
+      "section": "2.3 Optimisation"
+    },
+    {
+      "page": 14,
+      "section": "Chapter 2: Foundations: Data, Probability and Optimisation - Exercises"
+    },
+    {
+      "page": 15,
+      "section": "Chapter 3: Linear Models for Regression"
+    },
+    {
+      "page": 15,
+      "section": "3.1 The Linear Model"
+    },
+    {
+      "page": 15,
+      "section": "3.2 Fitting by Least Squares"
+    },
+    {
+      "page": 16,
+      "section": "3.3 Flexibility, Underfitting and Overfitting"
+    },
+    {
+      "page": 17,
+      "section": "3.4 The Bias\u2013Variance Trade-off"
+    },
+    {
+      "page": 17,
+      "section": "3.5 Regularisation"
+    },
+    {
+      "page": 18,
+      "section": "3.6 Measuring Regression Quality"
+    },
+    {
+      "page": 19,
+      "section": "Chapter 3: Linear Models for Regression - Exercises"
+    },
+    {
+      "page": 20,
+      "section": "Chapter 4: Linear Models for Classification"
+    },
+    {
+      "page": 20,
+      "section": "4.1 Logistic Regression"
+    },
+    {
+      "page": 21,
+      "section": "4.2 Training a Classifier"
+    },
+    {
+      "page": 21,
+      "section": "4.3 More Than Two Classes"
+    },
+    {
+      "page": 22,
+      "section": "4.4 Generative and Discriminative Approaches"
+    },
+    {
+      "page": 23,
+      "section": "Chapter 4: Linear Models for Classification - Exercises"
+    },
+    {
+      "page": 24,
+      "section": "Chapter 5: Model Evaluation and Selection"
+    },
+    {
+      "page": 24,
+      "section": "5.1 Splitting the Data"
+    },
+    {
+      "page": 24,
+      "section": "5.2 Cross-Validation"
+    },
+    {
+      "page": 25,
+      "section": "5.3 Measuring Classification Performance"
+    },
+    {
+      "page": 26,
+      "section": "5.4 Choosing Hyperparameters"
+    },
+    {
+      "page": 27,
+      "section": "5.5 Diagnosing Problems"
+    },
+    {
+      "page": 28,
+      "section": "Chapter 5: Model Evaluation and Selection - Exercises"
+    },
+    {
+      "page": 29,
+      "section": "Chapter 6: Nearest Neighbours and Na\u00efve Bayes"
+    },
+    {
+      "page": 29,
+      "section": "6.1 k-Nearest Neighbours"
+    },
+    {
+      "page": 30,
+      "section": "6.2 Na\u00efve Bayes"
+    },
+    {
+      "page": 32,
+      "section": "Chapter 6: Nearest Neighbours and Na\u00efve Bayes - Exercises"
+    },
+    {
+      "page": 33,
+      "section": "Chapter 7: Trees, Ensembles and Support Vector Machines"
+    },
+    {
+      "page": 33,
+      "section": "7.1 Decision Trees"
+    },
+    {
+      "page": 34,
+      "section": "7.2 Ensemble Methods"
+    },
+    {
+      "page": 35,
+      "section": "7.3 Support Vector Machines"
+    },
+    {
+      "page": 37,
+      "section": "Chapter 7: Trees, Ensembles and Support Vector Machines - Exercises"
+    },
+    {
+      "page": 38,
+      "section": "Chapter 8: Neural Networks"
+    },
+    {
+      "page": 38,
+      "section": "8.1 From Neurons to Networks"
+    },
+    {
+      "page": 39,
+      "section": "8.2 Activation Functions"
+    },
+    {
+      "page": 40,
+      "section": "8.3 How Networks Learn"
+    },
+    {
+      "page": 40,
+      "section": "8.4 Training Networks Well"
+    },
+    {
+      "page": 41,
+      "section": "8.5 Specialised Architectures"
+    },
+    {
+      "page": 42,
+      "section": "Chapter 8: Neural Networks - Exercises"
+    },
+    {
+      "page": 43,
+      "section": "Chapter 9: Unsupervised Learning"
+    },
+    {
+      "page": 43,
+      "section": "9.1 Clustering"
+    },
+    {
+      "page": 44,
+      "section": "9.2 Gaussian Mixture Models"
+    },
+    {
+      "page": 44,
+      "section": "9.3 Dimensionality Reduction"
+    },
+    {
+      "page": 46,
+      "section": "Chapter 9: Unsupervised Learning - Exercises"
+    },
+    {
+      "page": 47,
+      "section": "Appendix A: Practical Guide and Further Reading"
+    },
+    {
+      "page": 47,
+      "section": "A.1 Algorithm Selection Guide"
+    },
+    {
+      "page": 47,
+      "section": "A.2 Project Checklist"
+    },
+    {
+      "page": 48,
+      "section": "A.3 Responsible Machine Learning"
+    },
+    {
+      "page": 48,
+      "section": "A.4 Further Reading"
+    }
+  ],
+  "tables": [
+    {
+      "label": "Table 1.2.1",
+      "caption": "Table 1.2.1. A toy housing dataset. Each row is one example; the last column is the target.",
+      "page": 6,
+      "section": "1.2 Data, Features and Targets",
+      "y0": 55.5
+    },
+    {
+      "label": "Table 1.3.1",
+      "caption": "Table 1.3.1. The main learning paradigms at a glance.",
+      "page": 7,
+      "section": "1.3 Types of Learning",
+      "y0": 92.4
+    },
+    {
+      "label": "Table 2.3.1",
+      "caption": "Table 2.3.1. Optimisation methods compared.",
+      "page": 13,
+      "section": "2.3 Optimisation",
+      "y0": 575.3
+    },
+    {
+      "label": "Table 3.5.1",
+      "caption": "Table 3.5.1. Ordinary, ridge and lasso regression compared.",
+      "page": 18,
+      "section": "3.5 Regularisation",
+      "y0": 346.0
+    },
+    {
+      "label": "Table 4.4.1",
+      "caption": "Table 4.4.1. Generative versus discriminative classification.",
+      "page": 22,
+      "section": "4.4 Generative and Discriminative Approaches",
+      "y0": 423.3
+    },
+    {
+      "label": "Table 5.3.1",
+      "caption": "Table 5.3.1. The binary confusion matrix.",
+      "page": 25,
+      "section": "5.3 Measuring Classification Performance",
+      "y0": 537.4
+    },
+    {
+      "label": "Table 5.3.2",
+      "caption": "Table 5.3.2. Classification measures derived from the confusion matrix.",
+      "page": 26,
+      "section": "5.3 Measuring Classification Performance",
+      "y0": 229.2
+    },
+    {
+      "label": "Table 5.5.1",
+      "caption": "Table 5.5.1. Reading training and validation errors.",
+      "page": 28,
+      "section": "5.5 Diagnosing Problems",
+      "y0": 55.5
+    },
+    {
+      "label": "Table 6.1.1",
+      "caption": "Table 6.1.1. Common distance measures and where they are used.",
+      "page": 30,
+      "section": "6.1 k-Nearest Neighbours",
+      "y0": 119.6
+    },
+    {
+      "label": "Table 6.2.1",
+      "caption": "Table 6.2.1. k-nearest neighbours versus Na\u00efve Bayes.",
+      "page": 31,
+      "section": "6.2 Na\u00efve Bayes",
+      "y0": 439.8
+    },
+    {
+      "label": "Table 7.2.1",
+      "caption": "Table 7.2.1. Bagging versus boosting.",
+      "page": 35,
+      "section": "7.2 Ensemble Methods",
+      "y0": 287.3
+    },
+    {
+      "label": "Table 7.3.1",
+      "caption": "Table 7.3.1. Common kernels.",
+      "page": 36,
+      "section": "7.3 Support Vector Machines",
+      "y0": 455.9
+    },
+    {
+      "label": "Table 8.2.1",
+      "caption": "Table 8.2.1. Activation functions at a glance.",
+      "page": 40,
+      "section": "8.2 Activation Functions",
+      "y0": 55.5
+    },
+    {
+      "label": "Table 9.3.1",
+      "caption": "Table 9.3.1. Summary of the unsupervised methods in this chapter.",
+      "page": 46,
+      "section": "9.3 Dimensionality Reduction",
+      "y0": 161.6
+    },
+    {
+      "label": "Table A.1.1",
+      "caption": "Table A.1.1. A practical guide to the algorithms in this book.",
+      "page": 47,
+      "section": "A.1 Algorithm Selection Guide",
+      "y0": 232.3
+    }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1.5.1",
+      "caption": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
+      "page": 8,
+      "section": "1.5 The Machine Learning Workflow",
+      "y0": 181.0
+    },
+    {
+      "label": "Figure 2.2.1",
+      "caption": "Figure 2.2.1. Left: Gaussian curves with different means and spreads. Right: contours of a two- dimensional Gaussian with strongly correlated features.",
+      "page": 12,
+      "section": "2.2 Probability and Uncertainty",
+      "y0": 327.6
+    },
+    {
+      "label": "Figure 2.3.1",
+      "caption": "Figure 2.3.1. Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley.",
+      "page": 13,
+      "section": "2.3 Optimisation",
+      "y0": 394.8
+    },
+    {
+      "label": "Figure 3.2.1",
+      "caption": "Figure 3.2.1. A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the fitted line makes the sum of their squares as small as possible.",
+      "page": 16,
+      "section": "3.2 Fitting by Least Squares",
+      "y0": 254.9
+    },
+    {
+      "label": "Figure 3.3.1",
+      "caption": "Figure 3.3.1. Polynomial regression of increasing degree. The dashed curve is the true underlying pattern.",
+      "page": 17,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "y0": 259.8
+    },
+    {
+      "label": "Figure 3.4.1",
+      "caption": "Figure 3.4.1. As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+      "page": 18,
+      "section": "3.4 The Bias\u2013Variance Trade-off",
+      "y0": 217.4
+    },
+    {
+      "label": "Figure 4.1.1",
+      "caption": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
+      "page": 21,
+      "section": "4.1 Logistic Regression",
+      "y0": 226.1
+    },
+    {
+      "label": "Figure 5.2.1",
+      "caption": "Figure 5.2.1. Five-fold cross-validation. Every example is used for validation exactly once.",
+      "page": 25,
+      "section": "5.2 Cross-Validation",
+      "y0": 177.2
+    },
+    {
+      "label": "Figure 5.3.1",
+      "caption": "Figure 5.3.1. ROC curves for two classifiers on the same test data.",
+      "page": 27,
+      "section": "5.3 Measuring Classification Performance",
+      "y0": 239.4
+    },
+    {
+      "label": "Figure 5.5.1",
+      "caption": "Figure 5.5.1. Training and validation loss during training. The widening gap after the dashed line signals overfitting.",
+      "page": 27,
+      "section": "5.5 Diagnosing Problems",
+      "y0": 626.2
+    },
+    {
+      "label": "Figure 6.1.1",
+      "caption": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventy- five oversmooth.",
+      "page": 29,
+      "section": "6.1 k-Nearest Neighbours",
+      "y0": 631.9
+    },
+    {
+      "label": "Figure 7.1.1",
+      "caption": "Figure 7.1.1. A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+      "page": 33,
+      "section": "7.1 Decision Trees",
+      "y0": 516.6
+    },
+    {
+      "label": "Figure 7.1.2",
+      "caption": "Figure 7.1.2. Three impurity measures for a two-class group, as the proportion of one class varies.",
+      "page": 34,
+      "section": "7.1 Decision Trees",
+      "y0": 356.5
+    },
+    {
+      "label": "Figure 7.3.1",
+      "caption": "Figure 7.3.1. Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel SVM drawing a curved boundary between two interleaved crescents.",
+      "page": 36,
+      "section": "7.3 Support Vector Machines",
+      "y0": 241.7
+    },
+    {
+      "label": "Figure 8.1.1",
+      "caption": "Figure 8.1.1. A fully connected network with three inputs, two hidden layers of four units, and two outputs. Every arrow carries its own learned weight\u201446 parameters in all, including biases.",
+      "page": 39,
+      "section": "8.1 From Neurons to Networks",
+      "y0": 192.5
+    },
+    {
+      "label": "Figure 8.2.1",
+      "caption": "Figure 8.2.1. Common activation functions.",
+      "page": 39,
+      "section": "8.2 Activation Functions",
+      "y0": 618.9
+    },
+    {
+      "label": "Figure 9.1.1",
+      "caption": "Figure 9.1.1. k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting from a poor position, they quickly migrate to the true groups.",
+      "page": 43,
+      "section": "9.1 Clustering",
+      "y0": 579.1
+    },
+    {
+      "label": "Figure 9.3.1",
+      "caption": "Figure 9.3.1. Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation.",
+      "page": 45,
+      "section": "9.3 Dimensionality Reduction",
+      "y0": 425.3
+    }
+  ],
+  "examples": [
+    {
+      "label": "Worked Example: A medical test",
+      "page": 11,
+      "section": "2.2 Probability and Uncertainty",
+      "y0": 414.9
+    },
+    {
+      "label": "Worked Example: Reading a fitted model",
+      "page": 16,
+      "section": "3.2 Fitting by Least Squares",
+      "y0": 299.6
+    },
+    {
+      "label": "Worked Example: Interpreting a credit model",
+      "page": 21,
+      "section": "4.2 Training a Classifier",
+      "y0": 477.9
+    },
+    {
+      "label": "Worked Example: From scores to probabilities",
+      "page": 22,
+      "section": "4.3 More Than Two Classes",
+      "y0": 170.9
+    },
+    {
+      "label": "Worked Example: Why accuracy can mislead",
+      "page": 26,
+      "section": "5.3 Measuring Classification Performance",
+      "y0": 352.4
+    },
+    {
+      "label": "Worked Example: Classifying a new customer",
+      "page": 30,
+      "section": "6.1 k-Nearest Neighbours",
+      "y0": 326.6
+    },
+    {
+      "label": "Worked Example: Filtering a message",
+      "page": 31,
+      "section": "6.2 Na\u00efve Bayes",
+      "y0": 270.7
+    },
+    {
+      "label": "Worked Example: One training step in words",
+      "page": 40,
+      "section": "8.3 How Networks Learn",
+      "y0": 416.0
+    },
+    {
+      "label": "Worked Example: Segmenting customers",
+      "page": 44,
+      "section": "9.1 Clustering",
+      "y0": 128.6
+    },
+    {
+      "label": "Worked Example: Compressing images",
+      "page": 45,
+      "section": "9.3 Dimensionality Reduction",
+      "y0": 479.8
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "section_at_end": "Niduslab Learning Series",
+      "sections_started": [
+        "Niduslab Learning Series"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 41,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 2,
+      "section_at_end": "Preface",
+      "sections_started": [
+        "Preface"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 1,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 3,
+      "section_at_end": "Contents",
+      "sections_started": [
+        "Contents"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 1,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 4,
+      "section_at_end": "Contents",
+      "sections_started": [],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 1,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 5,
+      "section_at_end": "1.2 Data, Features and Targets",
+      "sections_started": [
+        "Chapter 1: What Is Machine Learning?",
+        "1.1 Defining Machine Learning",
+        "1.2 Data, Features and Targets"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 5,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 6,
+      "section_at_end": "1.3 Types of Learning",
+      "sections_started": [
+        "1.3 Types of Learning"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 13,
+      "table_captions": [
+        {
+          "label": "Table 1.2.1",
+          "caption": "Table 1.2.1. A toy housing dataset. Each row is one example; the last column is the target.",
+          "page": 6,
+          "section": "1.2 Data, Features and Targets",
+          "y0": 55.5
+        }
+      ],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 7,
+      "section_at_end": "1.5 The Machine Learning Workflow",
+      "sections_started": [
+        "1.4 Learning and Generalisation",
+        "1.5 The Machine Learning Workflow"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 9,
+      "table_captions": [
+        {
+          "label": "Table 1.3.1",
+          "caption": "Table 1.3.1. The main learning paradigms at a glance.",
+          "page": 7,
+          "section": "1.3 Types of Learning",
+          "y0": 92.4
+        }
+      ],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 8,
+      "section_at_end": "1.6 Parameters and Hyperparameters",
+      "sections_started": [
+        "1.6 Parameters and Hyperparameters"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 33,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 1.5.1",
+          "caption": "Figure 1.5.1. The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
+          "page": 8,
+          "section": "1.5 The Machine Learning Workflow",
+          "y0": 181.0
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 9,
+      "section_at_end": "Chapter 1: What Is Machine Learning? - Exercises",
+      "sections_started": [
+        "Chapter 1: What Is Machine Learning? - Exercises"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 1,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 10,
+      "section_at_end": "2.1 Representing Data",
+      "sections_started": [
+        "Chapter 2: Foundations: Data, Probability and Optimisation",
+        "2.1 Representing Data"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 2,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 11,
+      "section_at_end": "2.2 Probability and Uncertainty",
+      "sections_started": [
+        "2.2 Probability and Uncertainty"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 7,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: A medical test",
+          "page": 11,
+          "section": "2.2 Probability and Uncertainty",
+          "y0": 414.9
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "section_at_end": "2.3 Optimisation",
+      "sections_started": [
+        "2.3 Optimisation"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 59,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 2.2.1",
+          "caption": "Figure 2.2.1. Left: Gaussian curves with different means and spreads. Right: contours of a two- dimensional Gaussian with strongly correlated features.",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "y0": 327.6
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 13,
+      "section_at_end": "2.3 Optimisation",
+      "sections_started": [],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 120,
+      "table_captions": [
+        {
+          "label": "Table 2.3.1",
+          "caption": "Table 2.3.1. Optimisation methods compared.",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "y0": 575.3
+        }
+      ],
+      "figure_captions": [
+        {
+          "label": "Figure 2.3.1",
+          "caption": "Figure 2.3.1. Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley.",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "y0": 394.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 14,
+      "section_at_end": "Chapter 2: Foundations: Data, Probability and Optimisation - Exercises",
+      "sections_started": [
+        "Chapter 2: Foundations: Data, Probability and Optimisation - Exercises"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 3,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 15,
+      "section_at_end": "3.2 Fitting by Least Squares",
+      "sections_started": [
+        "Chapter 3: Linear Models for Regression",
+        "3.1 The Linear Model",
+        "3.2 Fitting by Least Squares"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 8,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 16,
+      "section_at_end": "3.3 Flexibility, Underfitting and Overfitting",
+      "sections_started": [
+        "3.3 Flexibility, Underfitting and Overfitting"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 84,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 3.2.1",
+          "caption": "Figure 3.2.1. A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the fitted line makes the sum of their squares as small as possible.",
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "y0": 254.9
+        }
+      ],
+      "examples": [
+        {
+          "label": "Worked Example: Reading a fitted model",
+          "page": 16,
+          "section": "3.2 Fitting by Least Squares",
+          "y0": 299.6
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "section_at_end": "3.5 Regularisation",
+      "sections_started": [
+        "3.4 The Bias\u2013Variance Trade-off",
+        "3.5 Regularisation"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 1,
+      "drawing_count": 86,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 3.3.1",
+          "caption": "Figure 3.3.1. Polynomial regression of increasing degree. The dashed curve is the true underlying pattern.",
+          "page": 17,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "y0": 259.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 18,
+      "section_at_end": "3.6 Measuring Regression Quality",
+      "sections_started": [
+        "3.6 Measuring Regression Quality"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 1,
+      "drawing_count": 27,
+      "table_captions": [
+        {
+          "label": "Table 3.5.1",
+          "caption": "Table 3.5.1. Ordinary, ridge and lasso regression compared.",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "y0": 346.0
+        }
+      ],
+      "figure_captions": [
+        {
+          "label": "Figure 3.4.1",
+          "caption": "Figure 3.4.1. As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+          "page": 18,
+          "section": "3.4 The Bias\u2013Variance Trade-off",
+          "y0": 217.4
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 19,
+      "section_at_end": "Chapter 3: Linear Models for Regression - Exercises",
+      "sections_started": [
+        "Chapter 3: Linear Models for Regression - Exercises"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 3,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 20,
+      "section_at_end": "4.1 Logistic Regression",
+      "sections_started": [
+        "Chapter 4: Linear Models for Classification",
+        "4.1 Logistic Regression"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 9,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 21,
+      "section_at_end": "4.3 More Than Two Classes",
+      "sections_started": [
+        "4.2 Training a Classifier",
+        "4.3 More Than Two Classes"
+      ],
+      "plumber_table_count": 3,
+      "fitz_table_count": 0,
+      "drawing_count": 205,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 4.1.1",
+          "caption": "Figure 4.1.1. Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
+          "page": 21,
+          "section": "4.1 Logistic Regression",
+          "y0": 226.1
+        }
+      ],
+      "examples": [
+        {
+          "label": "Worked Example: Interpreting a credit model",
+          "page": 21,
+          "section": "4.2 Training a Classifier",
+          "y0": 477.9
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "section_at_end": "4.4 Generative and Discriminative Approaches",
+      "sections_started": [
+        "4.4 Generative and Discriminative Approaches"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 11,
+      "table_captions": [
+        {
+          "label": "Table 4.4.1",
+          "caption": "Table 4.4.1. Generative versus discriminative classification.",
+          "page": 22,
+          "section": "4.4 Generative and Discriminative Approaches",
+          "y0": 423.3
+        }
+      ],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: From scores to probabilities",
+          "page": 22,
+          "section": "4.3 More Than Two Classes",
+          "y0": 170.9
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "section_at_end": "Chapter 4: Linear Models for Classification - Exercises",
+      "sections_started": [
+        "Chapter 4: Linear Models for Classification - Exercises"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 3,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 24,
+      "section_at_end": "5.2 Cross-Validation",
+      "sections_started": [
+        "Chapter 5: Model Evaluation and Selection",
+        "5.1 Splitting the Data",
+        "5.2 Cross-Validation"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 13,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 25,
+      "section_at_end": "5.3 Measuring Classification Performance",
+      "sections_started": [
+        "5.3 Measuring Classification Performance"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 35,
+      "table_captions": [
+        {
+          "label": "Table 5.3.1",
+          "caption": "Table 5.3.1. The binary confusion matrix.",
+          "page": 25,
+          "section": "5.3 Measuring Classification Performance",
+          "y0": 537.4
+        }
+      ],
+      "figure_captions": [
+        {
+          "label": "Figure 5.2.1",
+          "caption": "Figure 5.2.1. Five-fold cross-validation. Every example is used for validation exactly once.",
+          "page": 25,
+          "section": "5.2 Cross-Validation",
+          "y0": 177.2
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 26,
+      "section_at_end": "5.4 Choosing Hyperparameters",
+      "sections_started": [
+        "5.4 Choosing Hyperparameters"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 15,
+      "table_captions": [
+        {
+          "label": "Table 5.3.2",
+          "caption": "Table 5.3.2. Classification measures derived from the confusion matrix.",
+          "page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "y0": 229.2
+        }
+      ],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: Why accuracy can mislead",
+          "page": 26,
+          "section": "5.3 Measuring Classification Performance",
+          "y0": 352.4
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "section_at_end": "5.5 Diagnosing Problems",
+      "sections_started": [
+        "5.5 Diagnosing Problems"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 1,
+      "drawing_count": 45,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 5.3.1",
+          "caption": "Figure 5.3.1. ROC curves for two classifiers on the same test data.",
+          "page": 27,
+          "section": "5.3 Measuring Classification Performance",
+          "y0": 239.4
+        },
+        {
+          "label": "Figure 5.5.1",
+          "caption": "Figure 5.5.1. Training and validation loss during training. The widening gap after the dashed line signals overfitting.",
+          "page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "y0": 626.2
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 28,
+      "section_at_end": "Chapter 5: Model Evaluation and Selection - Exercises",
+      "sections_started": [
+        "Chapter 5: Model Evaluation and Selection - Exercises"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 6,
+      "table_captions": [
+        {
+          "label": "Table 5.5.1",
+          "caption": "Table 5.5.1. Reading training and validation errors.",
+          "page": 28,
+          "section": "5.5 Diagnosing Problems",
+          "y0": 55.5
+        }
+      ],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 29,
+      "section_at_end": "6.1 k-Nearest Neighbours",
+      "sections_started": [
+        "Chapter 6: Nearest Neighbours and Na\u00efve Bayes",
+        "6.1 k-Nearest Neighbours"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 636,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 6.1.1",
+          "caption": "Figure 6.1.1. Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventy- five oversmooth.",
+          "page": 29,
+          "section": "6.1 k-Nearest Neighbours",
+          "y0": 631.9
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 30,
+      "section_at_end": "6.2 Na\u00efve Bayes",
+      "sections_started": [
+        "6.2 Na\u00efve Bayes"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 12,
+      "table_captions": [
+        {
+          "label": "Table 6.1.1",
+          "caption": "Table 6.1.1. Common distance measures and where they are used.",
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "y0": 119.6
+        }
+      ],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: Classifying a new customer",
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "y0": 326.6
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "section_at_end": "6.2 Na\u00efve Bayes",
+      "sections_started": [],
+      "plumber_table_count": 2,
+      "fitz_table_count": 0,
+      "drawing_count": 11,
+      "table_captions": [
+        {
+          "label": "Table 6.2.1",
+          "caption": "Table 6.2.1. k-nearest neighbours versus Na\u00efve Bayes.",
+          "page": 31,
+          "section": "6.2 Na\u00efve Bayes",
+          "y0": 439.8
+        }
+      ],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: Filtering a message",
+          "page": 31,
+          "section": "6.2 Na\u00efve Bayes",
+          "y0": 270.7
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "section_at_end": "Chapter 6: Nearest Neighbours and Na\u00efve Bayes - Exercises",
+      "sections_started": [
+        "Chapter 6: Nearest Neighbours and Na\u00efve Bayes - Exercises"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 3,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 33,
+      "section_at_end": "7.1 Decision Trees",
+      "sections_started": [
+        "Chapter 7: Trees, Ensembles and Support Vector Machines",
+        "7.1 Decision Trees"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 1,
+      "drawing_count": 24,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 7.1.1",
+          "caption": "Figure 7.1.1. A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "y0": 516.6
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 34,
+      "section_at_end": "7.2 Ensemble Methods",
+      "sections_started": [
+        "7.2 Ensemble Methods"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 29,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 7.1.2",
+          "caption": "Figure 7.1.2. Three impurity measures for a two-class group, as the proportion of one class varies.",
+          "page": 34,
+          "section": "7.1 Decision Trees",
+          "y0": 356.5
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 35,
+      "section_at_end": "7.3 Support Vector Machines",
+      "sections_started": [
+        "7.3 Support Vector Machines"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 13,
+      "table_captions": [
+        {
+          "label": "Table 7.2.1",
+          "caption": "Table 7.2.1. Bagging versus boosting.",
+          "page": 35,
+          "section": "7.2 Ensemble Methods",
+          "y0": 287.3
+        }
+      ],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 36,
+      "section_at_end": "7.3 Support Vector Machines",
+      "sections_started": [],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 309,
+      "table_captions": [
+        {
+          "label": "Table 7.3.1",
+          "caption": "Table 7.3.1. Common kernels.",
+          "page": 36,
+          "section": "7.3 Support Vector Machines",
+          "y0": 455.9
+        }
+      ],
+      "figure_captions": [
+        {
+          "label": "Figure 7.3.1",
+          "caption": "Figure 7.3.1. Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel SVM drawing a curved boundary between two interleaved crescents.",
+          "page": 36,
+          "section": "7.3 Support Vector Machines",
+          "y0": 241.7
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 37,
+      "section_at_end": "Chapter 7: Trees, Ensembles and Support Vector Machines - Exercises",
+      "sections_started": [
+        "Chapter 7: Trees, Ensembles and Support Vector Machines - Exercises"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 3,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 38,
+      "section_at_end": "8.1 From Neurons to Networks",
+      "sections_started": [
+        "Chapter 8: Neural Networks",
+        "8.1 From Neurons to Networks"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 8,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 39,
+      "section_at_end": "8.2 Activation Functions",
+      "sections_started": [
+        "8.2 Activation Functions"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 1,
+      "drawing_count": 117,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 8.1.1",
+          "caption": "Figure 8.1.1. A fully connected network with three inputs, two hidden layers of four units, and two outputs. Every arrow carries its own learned weight\u201446 parameters in all, including biases.",
+          "page": 39,
+          "section": "8.1 From Neurons to Networks",
+          "y0": 192.5
+        },
+        {
+          "label": "Figure 8.2.1",
+          "caption": "Figure 8.2.1. Common activation functions.",
+          "page": 39,
+          "section": "8.2 Activation Functions",
+          "y0": 618.9
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 40,
+      "section_at_end": "8.4 Training Networks Well",
+      "sections_started": [
+        "8.3 How Networks Learn",
+        "8.4 Training Networks Well"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 9,
+      "table_captions": [
+        {
+          "label": "Table 8.2.1",
+          "caption": "Table 8.2.1. Activation functions at a glance.",
+          "page": 40,
+          "section": "8.2 Activation Functions",
+          "y0": 55.5
+        }
+      ],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: One training step in words",
+          "page": 40,
+          "section": "8.3 How Networks Learn",
+          "y0": 416.0
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "section_at_end": "8.5 Specialised Architectures",
+      "sections_started": [
+        "8.5 Specialised Architectures"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 9,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 42,
+      "section_at_end": "Chapter 8: Neural Networks - Exercises",
+      "sections_started": [
+        "Chapter 8: Neural Networks - Exercises"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 1,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 43,
+      "section_at_end": "9.1 Clustering",
+      "sections_started": [
+        "Chapter 9: Unsupervised Learning",
+        "9.1 Clustering"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 927,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 9.1.1",
+          "caption": "Figure 9.1.1. k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting from a poor position, they quickly migrate to the true groups.",
+          "page": 43,
+          "section": "9.1 Clustering",
+          "y0": 579.1
+        }
+      ],
+      "examples": []
+    },
+    {
+      "page": 44,
+      "section_at_end": "9.3 Dimensionality Reduction",
+      "sections_started": [
+        "9.2 Gaussian Mixture Models",
+        "9.3 Dimensionality Reduction"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 9,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": [
+        {
+          "label": "Worked Example: Segmenting customers",
+          "page": 44,
+          "section": "9.1 Clustering",
+          "y0": 128.6
+        }
+      ]
+    },
+    {
+      "page": 45,
+      "section_at_end": "9.3 Dimensionality Reduction",
+      "sections_started": [],
+      "plumber_table_count": 2,
+      "fitz_table_count": 0,
+      "drawing_count": 314,
+      "table_captions": [],
+      "figure_captions": [
+        {
+          "label": "Figure 9.3.1",
+          "caption": "Figure 9.3.1. Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation.",
+          "page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "y0": 425.3
+        }
+      ],
+      "examples": [
+        {
+          "label": "Worked Example: Compressing images",
+          "page": 45,
+          "section": "9.3 Dimensionality Reduction",
+          "y0": 479.8
+        }
+      ]
+    },
+    {
+      "page": 46,
+      "section_at_end": "Chapter 9: Unsupervised Learning - Exercises",
+      "sections_started": [
+        "Chapter 9: Unsupervised Learning - Exercises"
+      ],
+      "plumber_table_count": 1,
+      "fitz_table_count": 0,
+      "drawing_count": 6,
+      "table_captions": [
+        {
+          "label": "Table 9.3.1",
+          "caption": "Table 9.3.1. Summary of the unsupervised methods in this chapter.",
+          "page": 46,
+          "section": "9.3 Dimensionality Reduction",
+          "y0": 161.6
+        }
+      ],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 47,
+      "section_at_end": "A.2 Project Checklist",
+      "sections_started": [
+        "Appendix A: Practical Guide and Further Reading",
+        "A.1 Algorithm Selection Guide",
+        "A.2 Project Checklist"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 5,
+      "table_captions": [
+        {
+          "label": "Table A.1.1",
+          "caption": "Table A.1.1. A practical guide to the algorithms in this book.",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "y0": 232.3
+        }
+      ],
+      "figure_captions": [],
+      "examples": []
+    },
+    {
+      "page": 48,
+      "section_at_end": "A.4 Further Reading",
+      "sections_started": [
+        "A.3 Responsible Machine Learning",
+        "A.4 Further Reading"
+      ],
+      "plumber_table_count": 0,
+      "fitz_table_count": 0,
+      "drawing_count": 4,
+      "table_captions": [],
+      "figure_captions": [],
+      "examples": []
+    }
+  ]
+}
