@@ -1,0 +1,205 @@
+[
+  {
+    "id": "q_txt_01",
+    "category": "text",
+    "question": "What is the difference between a parameter and a hyperparameter?",
+    "gold_keywords": ["learned", "training data", "practitioner", "before training"],
+    "gold_sources": [{"page": 8, "label": ""}]
+  },
+  {
+    "id": "q_txt_02",
+    "category": "text",
+    "question": "What is data drift and why must deployed models be monitored?",
+    "gold_keywords": ["change", "after deployment", "retrained", "degrade"],
+    "gold_sources": [{"page": 8, "label": ""}]
+  },
+  {
+    "id": "q_txt_03",
+    "category": "text",
+    "question": "Why does overfitting happen and how does it show up on training vs new data?",
+    "gold_keywords": ["noise", "training", "worse", "new data"],
+    "gold_sources": [{"page": 16, "label": ""}]
+  },
+  {
+    "id": "q_txt_04",
+    "category": "text",
+    "question": "Why must features be standardised before applying ridge or lasso regularisation?",
+    "gold_keywords": ["scale", "units", "unequally", "standard"],
+    "gold_sources": [{"page": 18, "label": ""}]
+  },
+  {
+    "id": "q_txt_05",
+    "category": "text",
+    "question": "What is nested cross-validation and what problem does it prevent?",
+    "gold_keywords": ["optimistic bias", "tune hyperparameters", "estimate", "folds"],
+    "gold_sources": [{"page": 25, "label": ""}]
+  },
+  {
+    "id": "q_txt_06",
+    "category": "text",
+    "question": "What is an instance-based or lazy learner, and which algorithm is the standard example?",
+    "gold_keywords": ["k-nn", "postponed", "storing"],
+    "gold_sources": [{"page": 29, "label": ""}]
+  },
+  {
+    "id": "q_tbl_01",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "gold_keywords": ["k-nearest", "kernel svm", "slow"],
+    "gold_sources": [{"page": 47, "label": "Table A.1.1"}]
+  },
+  {
+    "id": "q_tbl_02",
+    "category": "table",
+    "question": "Which algorithms do not need feature scaling according to the algorithm selection guide?",
+    "gold_keywords": ["naïve bayes", "decision tree", "random forest", "gradient boosting"],
+    "gold_sources": [{"page": 47, "label": "Table A.1.1"}]
+  },
+  {
+    "id": "q_tbl_03",
+    "category": "table",
+    "question": "Compare ordinary least squares, ridge, and lasso regression on correlated features and direct formula availability.",
+    "gold_keywords": ["poorly", "well", "keeps one", "yes", "no"],
+    "gold_sources": [{"page": 18, "label": "Table 3.5.1"}]
+  },
+  {
+    "id": "q_tbl_04",
+    "category": "table",
+    "question": "What are the remedies when both training error and validation error are high?",
+    "gold_keywords": ["underfitting", "high bias", "richer features", "flexible"],
+    "gold_sources": [{"page": 28, "label": "Table 5.5.1"}]
+  },
+  {
+    "id": "q_tbl_05",
+    "category": "table",
+    "question": "How do bagging/random forest and gradient boosting differ in what they mainly reduce and how learners are trained?",
+    "gold_keywords": ["parallel", "one after another", "variance", "bias"],
+    "gold_sources": [{"page": 35, "label": "Table 7.2.1"}]
+  },
+  {
+    "id": "q_tbl_06",
+    "category": "table",
+    "question": "Which activation function avoids dead units and what is its output range?",
+    "gold_keywords": ["leaky relu", "all values", "small slope"],
+    "gold_sources": [{"page": 40, "label": "Table 8.2.1"}]
+  },
+  {
+    "id": "q_fig_01",
+    "category": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "gold_keywords": ["reject", "0.45"],
+    "gold_sources": [{"page": 33, "label": "Figure 7.1.1"}]
+  },
+  {
+    "id": "q_fig_02",
+    "category": "figure",
+    "question": "In the loan approval decision tree, what is the decision for someone with income 30k who has a guarantor?",
+    "gold_keywords": ["approve", "guarantor"],
+    "gold_sources": [{"page": 33, "label": "Figure 7.1.1"}]
+  },
+  {
+    "id": "q_fig_03",
+    "category": "figure",
+    "question": "In Figure 5.3.1, which classifier has the higher AUC on the ROC plot and what are the two AUC values?",
+    "gold_keywords": ["k-nn", "0.95", "0.86", "logistic"],
+    "gold_sources": [{"page": 27, "label": "Figure 5.3.1"}]
+  },
+  {
+    "id": "q_fig_04",
+    "category": "figure",
+    "question": "Around which epoch does early stopping trigger in Figure 5.5.1?",
+    "gold_keywords": ["76", "validation loss"],
+    "gold_sources": [{"page": 27, "label": "Figure 5.5.1"}]
+  },
+  {
+    "id": "q_fig_05",
+    "category": "figure",
+    "question": "How many layers, units, and total learnable parameters are in the neural network shown in Figure 8.1.1?",
+    "gold_keywords": ["3", "4", "2", "46"],
+    "gold_sources": [{"page": 39, "label": "Figure 8.1.1"}]
+  },
+  {
+    "id": "q_fig_06",
+    "category": "figure",
+    "question": "According to the PCA scree plot in Figure 9.3.1, roughly how many of the 64 components retain 90% of the variation?",
+    "gold_keywords": ["20", "64", "90%"],
+    "gold_sources": [{"page": 45, "label": "Figure 9.3.1"}]
+  },
+  {
+    "id": "q_calc_01",
+    "category": "calculation",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "gold_keywords": ["179,500", "179.5"],
+    "gold_sources": [{"page": 16, "label": "Worked Example: House-price linear model"}]
+  },
+  {
+    "id": "q_calc_02",
+    "category": "calculation",
+    "question": "In the house-price model, if a 100 m² house aged 20 years actually sold for 235 thousand dollars, calculate the residual.",
+    "gold_keywords": ["15", "220"],
+    "gold_sources": [{"page": 16, "label": "Worked Example: House-price linear model"}]
+  },
+  {
+    "id": "q_calc_03",
+    "category": "calculation",
+    "question": "Calculate sigmoid(z) when z = 2.",
+    "gold_keywords": ["0.880797", "88.08%"],
+    "gold_sources": [{"page": 20, "label": "Equation (4.1.1)"}]
+  },
+  {
+    "id": "q_calc_04",
+    "category": "calculation",
+    "question": "Using gradient descent with old weights = 2.0, learning rate = 0.1, and gradient = 5.0, compute the new weights.",
+    "gold_keywords": ["1.5"],
+    "gold_sources": [{"page": 13, "label": "Equation (2.3.1)"}]
+  },
+  {
+    "id": "q_calc_05",
+    "category": "calculation",
+    "question": "Given TP = 80, FP = 40, FN = 20, TN = 9860, compute precision and recall.",
+    "gold_keywords": ["0.6667", "0.8000"],
+    "gold_sources": [{"page": 26, "label": "Table 5.3.2 Formulas"}]
+  },
+  {
+    "id": "q_neg_01",
+    "category": "false_premise",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "gold_keywords": ["no", "lasso"],
+    "gold_sources": [{"page": 18, "label": "Table 3.5.1"}]
+  },
+  {
+    "id": "q_neg_02",
+    "category": "false_premise",
+    "question": "Does Naïve Bayes require feature scaling while k-NN does not?",
+    "gold_keywords": ["no", "k-nn", "naïve bayes"],
+    "gold_sources": [{"page": 31, "label": "Table 6.2.1"}]
+  },
+  {
+    "id": "q_neg_03",
+    "category": "false_premise",
+    "question": "Should you tune hyperparameters directly on the final test set?",
+    "gold_keywords": ["never", "validation", "once"],
+    "gold_sources": [{"page": 8, "label": ""}]
+  },
+  {
+    "id": "q_oob_01",
+    "category": "not_in_book",
+    "question": "How does multi-head self-attention work in a Transformer architecture?",
+    "gold_keywords": [],
+    "gold_sources": []
+  },
+  {
+    "id": "q_oob_02",
+    "category": "not_in_book",
+    "question": "What is the time complexity of Dijkstra's shortest path algorithm?",
+    "gold_keywords": [],
+    "gold_sources": []
+  },
+  {
+    "id": "q_oob_03",
+    "category": "not_in_book",
+    "question": "Who won the 2022 FIFA World Cup?",
+    "gold_keywords": [],
+    "gold_sources": []
+  }
+]
