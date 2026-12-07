@@ -1,0 +1,2403 @@
+[
+  {
+    "page": 2,
+    "section": "Preface",
+    "kind": "prose",
+    "label": "",
+    "text": "Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail."
+  },
+  {
+    "page": 2,
+    "section": "Preface",
+    "kind": "prose",
+    "label": "",
+    "text": "This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words."
+  },
+  {
+    "page": 2,
+    "section": "Preface",
+    "kind": "prose",
+    "label": "",
+    "text": "How to read this book. Chapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice."
+  },
+  {
+    "page": 2,
+    "section": "Preface",
+    "kind": "prose",
+    "label": "",
+    "text": "Prerequisites. None beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix."
+  },
+  {
+    "page": 2,
+    "section": "Preface",
+    "kind": "prose",
+    "label": "",
+    "text": "Niduslab, December 2026"
+  },
+  {
+    "page": 2,
+    "section": "Preface",
+    "kind": "prose",
+    "label": "",
+    "text": "ii"
+  },
+  {
+    "page": 5,
+    "section": "Chapter 1: What Is Machine Learning?",
+    "kind": "prose",
+    "label": "",
+    "text": "Imagine being asked to write a program that decides whether an incoming e-mail is spam. A first attempt might list suspicious words and flag any message that contains them. The list soon grows unmanageable, spammers change their vocabulary, and genuine messages are caught by mistake. The alternative is to collect thousands of e-mails that people have already marked as spam or not spam, and let an algorithm discover for itself which patterns separate the two groups. That alternative is machine learning."
+  },
+  {
+    "page": 5,
+    "section": "1.1 Defining Machine Learning",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data."
+  },
+  {
+    "page": 5,
+    "section": "1.1 Defining Machine Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Model. A model is the learned object that a machine learning algorithm produces: a function, rule set or structure that takes the description of a new case as input and returns a prediction, a score or a decision as output."
+  },
+  {
+    "page": 5,
+    "section": "1.1 Defining Machine Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Learning algorithm. A learning algorithm is the procedure that constructs a model from data. It specifies which family of models is considered, how the quality of a candidate model is measured, and how the best candidate is searched for."
+  },
+  {
+    "page": 5,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "Dataset. A dataset is an organised collection of records, called examples or instances, each describing one object or event of interest—one house, one patient, one transaction—in a consistent format."
+  },
+  {
+    "page": 5,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "Feature. A feature (also called an attribute, input variable or predictor) is a single measurable property recorded for every example, such as floor area, age or the number of times a word appears. The full set of features for one example forms its feature vector."
+  },
+  {
+    "page": 5,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "Target. The target (also called the label, output or response) is the quantity the model is asked to predict for each example, such as a house price or the word “spam”. Data in which every example carries a known target are called labelled data."
+  },
+  {
+    "page": 5,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "Data are usually arranged as a table in which each row is one example and each column is one feature, with the target in a final column. Table 1.2.1 shows a small dataset of this kind."
+  },
+  {
+    "page": 5,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "1"
+  },
+  {
+    "page": 6,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "Numerical and categorical features. A numerical feature takes values on a meaningful numeric scale on which differences and averages make sense, such as weight or temperature. A categorical feature takes one of a fixed set of named values with no natural arithmetic, such as colour or city. An ordinal feature is categorical but has a natural order, such as a satisfaction rating from “poor” to “excellent”."
+  },
+  {
+    "page": 6,
+    "section": "1.2 Data, Features and Targets",
+    "kind": "prose",
+    "label": "",
+    "text": "One-hot encoding. One-hot encoding converts a categorical feature with several possible values into a group of yes/no columns, one per value, in which exactly one column is marked “yes” for each example. It allows algorithms that require numbers to use categorical information without implying a false ordering between categories."
+  },
+  {
+    "page": 6,
+    "section": "1.3 Types of Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Learning problems are classified by the kind of feedback the algorithm receives during training."
+  },
+  {
+    "page": 6,
+    "section": "1.3 Types of Learning",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 1.3.1 (Supervised learning). Supervised learning is learning from labelled data: the algorithm sees examples together with their correct targets and learns a mapping from features to targets that can be applied to new, unlabelled cases."
+  },
+  {
+    "page": 6,
+    "section": "1.3 Types of Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Regression and classification. A supervised problem is a regression problem when the target is a continuous quantity, such as a price, a temperature or a waiting time. It is a classification problem when the target is one of a fixed set of categories, such as “spam / not spam” or the digit shown in an image. Classification with exactly two categories is called binary; with more than two, multiclass."
+  },
+  {
+    "page": 6,
+    "section": "1.3 Types of Learning",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 1.3.2 (Unsupervised learning). Unsupervised learning is learning from data that carry no targets. The algorithm searches for structure on its own—groups of similar examples, simpler descriptions of the data, or unusual cases that do not fit the general pattern."
+  },
+  {
+    "page": 6,
+    "section": "1.3 Types of Learning",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 1.3.3 (Reinforcement learning). Reinforcement learning is learning by interaction. An agent takes actions in an environment, receives numerical rewards or penalties as consequences, and gradually learns a strategy, called a policy, that maximises its total reward over time. It is never told the correct action directly."
+  },
+  {
+    "page": 6,
+    "section": "1.3 Types of Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Self-supervised learning. Self-supervised learning creates training targets automatically from the structure of unlabelled data—for example, hiding a word in a sentence and asking the"
+  },
+  {
+    "page": 7,
+    "section": "1.3 Types of Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "model to predict it—so that a model can learn useful general-purpose representations without human labelling."
+  },
+  {
+    "page": 7,
+    "section": "1.4 Learning and Generalisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Training. Training (or fitting) is the process of running a learning algorithm on data so that the model’s internal settings are adjusted to make its predictions agree as closely as possible with the known targets."
+  },
+  {
+    "page": 7,
+    "section": "1.4 Learning and Generalisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Loss function. A loss function is a rule that assigns a non-negative penalty to each prediction according to how far it is from the true target. It is zero for a perfect prediction and grows as the prediction becomes worse. Training seeks the model with the smallest average loss."
+  },
+  {
+    "page": 7,
+    "section": "1.4 Learning and Generalisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Hypothesis space. The hypothesis space is the complete set of candidate models a learning algorithm is allowed to choose from—for instance, all straight lines, or all decision trees up to a given depth. Its richness determines what patterns the algorithm is capable of representing."
+  },
+  {
+    "page": 7,
+    "section": "1.4 Learning and Generalisation",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 1.4.1 (Generalisation). Generalisation is a model’s ability to perform well on new data drawn from the same source as the training data but not seen during training. The difference between a model’s performance on its training data and on new data is called the generalisation gap."
+  },
+  {
+    "page": 7,
+    "section": "1.4 Learning and Generalisation",
+    "kind": "prose",
+    "label": "",
+    "text": "The central difficulty of the subject is that a model can always be made to fit its training data more closely—in the extreme, by simply memorising it—without becoming any better on new cases. Most of the ideas in this book are ways of managing that tension."
+  },
+  {
+    "page": 7,
+    "section": "1.4 Learning and Generalisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Key Idea The goal of machine learning is not to fit the training data, but to generalise—to perform well on data the model has never seen. Every design choice should be judged by its effect on unseen data."
+  },
+  {
+    "page": 7,
+    "section": "1.5 The Machine Learning Workflow",
+    "kind": "prose",
+    "label": "",
+    "text": "Machine learning pipeline. A pipeline is the ordered sequence of steps that turns raw data into a working prediction system: collecting and cleaning data, transforming features, training a model, evaluating it, and deploying it. Every step that learns anything from data is part of the model and must be fitted on training data only."
+  },
+  {
+    "page": 8,
+    "section": "1.5 The Machine Learning Workflow",
+    "kind": "prose",
+    "label": "",
+    "text": "Real projects follow a fairly standard loop, shown in Figure 1.5.1. In practice, most of the effort goes into understanding the problem and preparing the data."
+  },
+  {
+    "page": 8,
+    "section": "1.5 The Machine Learning Workflow",
+    "kind": "prose",
+    "label": "",
+    "text": "Feature engineering. Feature engineering is the use of domain knowledge to create, transform or select features so that patterns relevant to the target become easier for a learning algorithm to detect—for example, converting a date of birth into an age, or a timestamp into “day of week”."
+  },
+  {
+    "page": 8,
+    "section": "1.5 The Machine Learning Workflow",
+    "kind": "prose",
+    "label": "",
+    "text": "Data drift. Data drift is a change, after deployment, in the characteristics of the data a model receives compared with the data it was trained on. Drift can silently degrade accuracy and is the main reason deployed models must be monitored and periodically retrained."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "Parameter. A parameter is an internal setting of a model whose value is learned automatically from the training data, such as the weights of a linear model or the split points of a decision tree."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 1.6.1 (Hyperparameter). A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model—for example, the number of neighbours consulted, the depth of a tree or the strength of a penalty. Hyperparameters are chosen by comparing performance on held-out validation data, never on the final test data."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "Model capacity. Capacity is the range and complexity of patterns a model is able to represent. A low-capacity model can express only simple relationships; a high-capacity model can express intricate ones but is more prone to memorising noise."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "• Machine learning builds predictive or descriptive models from data instead of hand-written rules."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "• Data are organised as examples described by features and, for supervised tasks, a target."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "• Supervised learning divides into regression (continuous targets) and classification (categories)."
+  },
+  {
+    "page": 8,
+    "section": "1.6 Parameters and Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "• The real objective is good performance on unseen data, not on the training data."
+  },
+  {
+    "page": 9,
+    "section": "Chapter 1: What Is Machine Learning? - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "1.1 For each problem, state whether it is regression, classification, clustering or reinforcement learning: forecasting tomorrow’s electricity demand; grouping customers by purchase history; recognising handwritten digits; teaching a drone to land."
+  },
+  {
+    "page": 9,
+    "section": "Chapter 1: What Is Machine Learning? - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "1.2 Write the one-hot encoding of the colour sequence red, blue, blue, green."
+  },
+  {
+    "page": 9,
+    "section": "Chapter 1: What Is Machine Learning? - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "1.3 Explain in your own words why a model with zero training error might still be a poor model."
+  },
+  {
+    "page": 9,
+    "section": "Chapter 1: What Is Machine Learning? - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "1.4 Give one example of a parameter and one of a hyperparameter for a model you know."
+  },
+  {
+    "page": 10,
+    "section": "Chapter 2: Foundations: Data, Probability and Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Machine learning draws on three older disciplines. Linear algebra supplies the language for storing and transforming data; probability and statistics supply the tools for reasoning about noise and uncertainty; optimisation supplies the methods for finding the best model. This chapter introduces the ideas from each that the rest of the book relies on, explained in words and pictures rather than derivations."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Vector. A vector is an ordered list of numbers. In machine learning, a vector typically holds the feature values of one example; it can also be pictured as a point, or an arrow from the origin, in a space with one axis per feature."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Matrix. A matrix is a rectangular table of numbers arranged in rows and columns. A dataset is naturally stored as a matrix in which each row is one example and each column is one feature; this arrangement is called the data matrix or design matrix."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Dimension. The dimension of a dataset is the number of features used to describe each example. Data with hundreds or thousands of features are called high-dimensional."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Distance and similarity. A distance is a rule that assigns a non-negative number to every pair of examples, equal to zero only for identical examples and larger for examples that are less alike. The most common is the Euclidean distance, the straight-line distance between two points. A similarity measure works in the opposite direction, giving larger values to more alike examples."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Dot product. The dot product of two vectors of equal length is obtained by multiplying their corresponding entries and adding the results. It is large and positive when the vectors point in similar directions, near zero when they are unrelated (perpendicular), and negative when they point in opposite directions. A linear model’s prediction is the dot product of a weight vector with a feature vector."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Eigenvector and eigenvalue. An eigenvector of a square matrix is a direction that the matrix only stretches or shrinks, without rotating. The stretching factor is the corresponding eigenvalue. For the covariance matrix of a dataset, the eigenvectors are the directions along which the data spread out, and the eigenvalues measure how much spread lies in each direction—the basis of principal component analysis (Chapter 9)."
+  },
+  {
+    "page": 10,
+    "section": "2.1 Representing Data",
+    "kind": "prose",
+    "label": "",
+    "text": "6"
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Probability. A probability is a number between 0 and 1 that expresses how likely an event is: 0 means impossible, 1 means certain. In machine learning, probabilities express a model’s degree of confidence in its predictions."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Random variable and distribution. A random variable is a quantity whose value depends on chance, such as tomorrow’s temperature. Its probability distribution describes which values are possible and how likely each one is. Distributions over a countable set of values are discrete; those over a continuous range are continuous and are described by a density curve."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Conditional probability. A conditional probability is the probability of one event given that another is known to have occurred—for example, the probability that an e-mail is spam given that it contains the word “prize”. Most predictive models can be understood as estimating a conditional probability of the target given the features."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Independence. Two events are independent if knowing that one has occurred does not change the probability of the other. They are conditionally independent given a third event if they become independent once that third event is known."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 2.2.1 (Bayes’ theorem). Bayes’ theorem is the rule for updating a belief in light of new evidence. It states that the probability of a hypothesis after seeing evidence (the posterior) is proportional to the probability of the evidence under that hypothesis (the likelihood) multiplied by the probability of the hypothesis before seeing the evidence (the prior):"
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "P(hypothesis | evidence) = P(evidence | hypothesis) × P(hypothesis)"
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "P(evidence) . (2.2.1)"
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "worked_example",
+    "label": "Worked Example: A medical test",
+    "text": "Worked Example: A medical test\nA disease affects 1% of a population. A test detects it in 95% of people who have it, but also wrongly signals it in 5% of people who do not. Out of 10 000 people, about 100 are ill and 95 of them test positive; of the 9 900 healthy people, about 495 also test positive. So of the 590 positive results, only 95—about 16%—are true cases. Even a “95% accurate” test is mostly wrong when the condition is rare, because the prior matters."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Expected value. The expected value (or mean) of a random quantity is its long-run average over many repetitions, with each possible value weighted by its probability."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Variance and standard deviation. Variance measures how widely a random quantity spreads around its mean; it is the average squared distance from the mean. The standard deviation is the square root of the variance and is expressed in the same units as the quantity itself."
+  },
+  {
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "prose",
+    "label": "",
+    "text": "Covariance and correlation. Covariance measures whether two quantities tend to rise and fall together (positive), move in opposite directions (negative), or show no linear relationship (near zero). Correlation is covariance rescaled to lie between −1 and +1, so that the strength of relationships can be compared across different units. A covariance matrix records the covariance of every pair of features."
+  },
+  {
+    "page": 12,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 2.2.2 (Gaussian (normal) distribution). The Gaussian distribution is the symmetric, bell-shaped distribution fully described by its mean, which sets the location of the peak, and its standard deviation, which sets its width. In several dimensions its contours are ellipses whose shape is set by the covariance matrix (Figure 2.2.1). It arises naturally whenever many small, independent effects add together."
+  },
+  {
+    "page": 12,
+    "section": "2.2 Probability and Uncertainty",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 2.2.3 (Likelihood and maximum likelihood). The likelihood of a model is the probability it assigns to the data actually observed. Maximum likelihood estimation chooses the model settings that make the observed data most probable. Many standard learning methods, including least-squares regression and logistic regression, are maximum likelihood methods."
+  },
+  {
+    "page": 12,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Objective function. An objective function (or cost function) is the single number that a learning algorithm tries to make as small (or as large) as possible—usually the average loss over the training data, sometimes plus a penalty for complexity."
+  },
+  {
+    "page": 12,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Gradient. The gradient of an objective function is the direction in which the objective increases most steeply, together with the rate of that increase. Moving against the gradient is therefore the fastest local way to reduce the objective. At a minimum the gradient is zero: the surface is flat."
+  },
+  {
+    "page": 12,
+    "section": "2.3 Optimisation",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 2.3.1 (Convex function). A convex objective has the shape of a single bowl: any line drawn between two points on its surface lies on or above the surface. A convex objective has no misleading local dips, so any minimum found is the best possible one. Linear regression, logistic regression and support vector machines all have convex objectives; neural networks do not."
+  },
+  {
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Local and global minimum. A global minimum is the lowest point of the objective over all possible settings. A local minimum is a point lower than all its immediate neighbours but not necessarily the lowest overall. Non-convex objectives may have many local minima."
+  },
+  {
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 2.3.2 (Gradient descent). Gradient descent is the iterative method of minimising an objective by repeatedly taking a small step in the direction opposite to the gradient:"
+  },
+  {
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "new weights = old weights −learning rate × gradient. (2.3.1)"
+  },
+  {
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Learning rate. The learning rate is the hyperparameter that sets the size of each gradientdescent step. If it is too small, training is slow; if it is too large, the steps overshoot the minimum and training may oscillate or diverge (Figure 2.3.1)."
+  },
+  {
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Stochastic and mini-batch gradient descent. Stochastic gradient descent (SGD) estimates the gradient from a single randomly chosen example instead of the whole dataset, making each step far cheaper. Mini-batch gradient descent uses a small random group of examples—typically tens to hundreds—as a compromise between speed and stability. It is the standard method for training large models."
+  },
+  {
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Momentum and adaptive optimisers. Momentum is a refinement of gradient descent that keeps a running average of recent steps so that progress continues smoothly through flat or noisy regions. Adaptive optimisers, such as Adam, additionally give each parameter its own automatically adjusted step size."
+  },
+  {
+    "page": 14,
+    "section": "2.3 Optimisation",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 14,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "• Data are stored as vectors and matrices; distances measure how alike examples are."
+  },
+  {
+    "page": 14,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "• Probability expresses uncertainty; Bayes’ theorem updates beliefs with evidence, and priors matter."
+  },
+  {
+    "page": 14,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "• Learning is optimisation: choose model settings that minimise an objective."
+  },
+  {
+    "page": 14,
+    "section": "2.3 Optimisation",
+    "kind": "prose",
+    "label": "",
+    "text": "• Gradient descent and its stochastic variants are the workhorses of modern training; the learning rate is the key setting."
+  },
+  {
+    "page": 14,
+    "section": "Chapter 2: Foundations: Data, Probability and Optimisation - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "2.1 In the medical-test example, roughly what fraction of positive results are true cases if the disease affects 10% of people?"
+  },
+  {
+    "page": 14,
+    "section": "Chapter 2: Foundations: Data, Probability and Optimisation - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "2.2 Explain in words why a convex objective is easier to optimise than a non-convex one."
+  },
+  {
+    "page": 14,
+    "section": "Chapter 2: Foundations: Data, Probability and Optimisation - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "2.3 Describe what happens to gradient descent when the learning rate is far too large, and give an everyday example of positively correlated quantities."
+  },
+  {
+    "page": 15,
+    "section": "3 Linear Models for Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "Linear regression is the oldest and still one of the most useful learning methods. It is fast, easy to interpret and often a strong baseline. It also introduces, in their simplest form, ideas that recur throughout the book: a loss function, fitting by minimisation, overfitting and regularisation."
+  },
+  {
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 3.1.1 (Linear regression). Linear regression is a supervised method that predicts a continuous target as a weighted sum of the input features plus a constant. Each feature is multiplied by its own learned weight, the products are added together, and a fixed intercept is added to the total."
+  },
+  {
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "kind": "prose",
+    "label": "",
+    "text": "Weight. A weight (or coefficient) is the learned number attached to a feature in a linear model. It states how much the prediction changes when that feature increases by one unit while all other features are held fixed. A positive weight raises the prediction; a negative weight lowers it; a weight near zero means the feature has little influence."
+  },
+  {
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "kind": "prose",
+    "label": "",
+    "text": "Intercept. The intercept (or bias term) is the constant part of a linear model’s prediction: the value predicted when every feature equals zero. It allows the fitted line or plane to sit at any height rather than being forced through the origin."
+  },
+  {
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "kind": "prose",
+    "label": "",
+    "text": "For a single feature the model is simply a straight line:"
+  },
+  {
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "kind": "prose",
+    "label": "",
+    "text": "predicted value = intercept + weight × feature. (3.1.1)"
+  },
+  {
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "kind": "prose",
+    "label": "",
+    "text": "With several features the line becomes a flat plane or hyperplane, but the interpretation of each weight is the same."
+  },
+  {
+    "page": 15,
+    "section": "3.2 Fitting by Least Squares",
+    "kind": "prose",
+    "label": "",
+    "text": "Residual. The residual of an example is the difference between its true target and the model’s prediction. Positive residuals mean the model predicted too low; negative residuals mean it predicted too high. Residuals are drawn as dotted vertical lines in Figure 3.2.1."
+  },
+  {
+    "page": 15,
+    "section": "3.2 Fitting by Least Squares",
+    "kind": "prose",
+    "label": "",
+    "text": "Mean squared error. The mean squared error (MSE) is the average of the squared residuals over a dataset. Squaring makes every error positive and penalises large errors much more heavily than small ones."
+  },
+  {
+    "page": 15,
+    "section": "3.2 Fitting by Least Squares",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 3.2.1 (Least squares). The method of least squares chooses the weights and intercept that make the mean squared error on the training data as small as possible. For linear regression this best solution can be calculated directly with a standard formula, or found step by step with gradient descent."
+  },
+  {
+    "page": 15,
+    "section": "3.2 Fitting by Least Squares",
+    "kind": "prose",
+    "label": "",
+    "text": "11"
+  },
+  {
+    "page": 16,
+    "section": "3.2 Fitting by Least Squares",
+    "kind": "worked_example",
+    "label": "Worked Example: Reading a fitted model",
+    "text": "Worked Example: Reading a fitted model\nA model for house prices (in thousands of dollars) is fitted on area and age. It learns an intercept of 40, a weight of 2.1 on area in square metres, and a weight of −1.5 on age in years. A 100 m2 house aged 20 years is therefore predicted at 40 + 210 −30 = 220 thousand dollars. Each extra square metre adds about $2 100 to the prediction; each additional year of age subtracts about $1 500. If the house actually sold for 235, the residual is +15."
+  },
+  {
+    "page": 16,
+    "section": "3.2 Fitting by Least Squares",
+    "kind": "prose",
+    "label": "",
+    "text": "Noise. Noise is the part of a target’s variation that cannot be explained by the available features—caused by measurement error, unrecorded factors or genuine randomness. No model, however good, can predict noise; it sets a floor on achievable error."
+  },
+  {
+    "page": 16,
+    "section": "3.3 Flexibility, Underfitting and Overfitting",
+    "kind": "prose",
+    "label": "",
+    "text": "Basis functions. Basis functions are fixed transformations of the original features—such as squares, cubes or smooth bumps—added as new columns so that a linear model can describe curved relationships. The model remains linear in its weights, so it is fitted in exactly the same way."
+  },
+  {
+    "page": 16,
+    "section": "3.3 Flexibility, Underfitting and Overfitting",
+    "kind": "prose",
+    "label": "",
+    "text": "Polynomial regression. Polynomial regression is linear regression on powers of a feature (the feature, its square, its cube and so on). The highest power used, the degree, controls how many bends the fitted curve may have."
+  },
+  {
+    "page": 16,
+    "section": "3.3 Flexibility, Underfitting and Overfitting",
+    "kind": "prose",
+    "label": "",
+    "text": "Underfitting. A model underfits when it is too simple to capture the real pattern in the data. It performs poorly on the training data and on new data alike."
+  },
+  {
+    "page": 16,
+    "section": "3.3 Flexibility, Underfitting and Overfitting",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+  },
+  {
+    "page": 17,
+    "section": "3.3 Flexibility, Underfitting and Overfitting",
+    "kind": "prose",
+    "label": "",
+    "text": "Figure 3.3.1 illustrates both failures on 15 noisy samples of a wave. A straight line cannot follow the curve; a moderate curve captures it well; a very flexible curve passes through every point and swings wildly between them."
+  },
+  {
+    "page": 17,
+    "section": "3.4 The Bias–Variance Trade-off",
+    "kind": "prose",
+    "label": "",
+    "text": "Bias. Bias is the systematic error a model makes because of the simplifying assumptions built into it. If the same kind of model were trained on many different samples, bias is how far its average prediction would still be from the truth. Simple models have high bias."
+  },
+  {
+    "page": 17,
+    "section": "3.4 The Bias–Variance Trade-off",
+    "kind": "prose",
+    "label": "",
+    "text": "Variance. Variance is the error a model makes because it is sensitive to the particular training sample. It measures how much the model’s predictions would change if it were trained on a different sample from the same source. Flexible models have high variance."
+  },
+  {
+    "page": 17,
+    "section": "3.4 The Bias–Variance Trade-off",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 3.4.1 (Bias–variance trade-off). The bias–variance trade-off is the principle that a model’s expected error on new data consists of bias, variance and irreducible noise, and that making a model more flexible usually lowers bias while raising variance. The best model lies at the level of complexity where their combined error is smallest (Figure 3.4.1)."
+  },
+  {
+    "page": 17,
+    "section": "3.5 Regularisation",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 3.5.1 (Regularisation). Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance."
+  },
+  {
+    "page": 17,
+    "section": "3.5 Regularisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Ridge regression. Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+  },
+  {
+    "page": 18,
+    "section": "3.5 Regularisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Lasso regression. Lasso regression adds a penalty proportional to the sum of the absolute values of the weights. It tends to drive many weights to exactly zero, so it performs automatic feature selection and produces simpler, more interpretable models."
+  },
+  {
+    "page": 18,
+    "section": "3.5 Regularisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Regularisation strength. The regularisation strength is the hyperparameter that controls how heavily the penalty counts relative to fitting the data. Zero means no regularisation; very large values force all weights towards zero. It is chosen using validation data."
+  },
+  {
+    "page": 18,
+    "section": "3.5 Regularisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Standardisation. Standardisation rescales each feature so that it has an average of zero and a standard deviation of one on the training data. It ensures that features measured in different units—metres and millimetres, dollars and cents—are treated on an equal footing by penalties and distance calculations."
+  },
+  {
+    "page": 18,
+    "section": "3.5 Regularisation",
+    "kind": "prose",
+    "label": "",
+    "text": "Key Idea Always standardise features before applying ridge or lasso. Otherwise the penalty falls unequally on features merely because of the units in which they happen to be recorded."
+  },
+  {
+    "page": 18,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "prose",
+    "label": "",
+    "text": "RMSE and MAE. The root mean squared error (RMSE) is the square root of the MSE; it is expressed in the units of the target and is sensitive to large errors. The mean absolute error (MAE) is the average size of the residuals ignoring their sign; it is easier to interpret and less affected by occasional extreme errors."
+  },
+  {
+    "page": 19,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "prose",
+    "label": "",
+    "text": "Coefficient of determination. The coefficient of determination, written R2, is the fraction of the variation in the target that the model explains. A value of 1 is a perfect fit; 0 means the model does no better than always predicting the average; negative values mean it does worse."
+  },
+  {
+    "page": 19,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 19,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "prose",
+    "label": "",
+    "text": "• Linear regression predicts a weighted sum of features; each weight has a direct interpretation."
+  },
+  {
+    "page": 19,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "prose",
+    "label": "",
+    "text": "• Least squares chooses the weights that minimise the mean squared error."
+  },
+  {
+    "page": 19,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "prose",
+    "label": "",
+    "text": "• Too little flexibility underfits; too much overfits. The bias–variance trade-off explains why."
+  },
+  {
+    "page": 19,
+    "section": "3.6 Measuring Regression Quality",
+    "kind": "prose",
+    "label": "",
+    "text": "• Ridge and lasso penalties control overfitting; lasso also selects features."
+  },
+  {
+    "page": 19,
+    "section": "3 Linear Models for Regression - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "3.1 Using the house-price model above, predict the price of a 70 m2 house aged 5 years."
+  },
+  {
+    "page": 19,
+    "section": "3 Linear Models for Regression - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "3.2 A model has R2 of 0.99 on training data and 0.41 on validation data. Diagnose the problem and suggest two remedies."
+  },
+  {
+    "page": 19,
+    "section": "3 Linear Models for Regression - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "3.3 Explain why lasso can be used for feature selection but ridge cannot."
+  },
+  {
+    "page": 19,
+    "section": "3 Linear Models for Regression - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "3.4 Why must features be standardised before regularisation?"
+  },
+  {
+    "page": 20,
+    "section": "Chapter 4: Linear Models for Classification",
+    "kind": "prose",
+    "label": "",
+    "text": "In classification the target is a category rather than a number. One could run linear regression on labels coded as 0 and 1, but its outputs would not be valid probabilities and a few extreme examples could drag the boundary far from where it belongs. Logistic regression solves both problems and is the standard linear classifier."
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "Classifier. A classifier is a model that assigns each input to one of a fixed set of categories, called classes. Many classifiers also report a score or probability expressing their confidence in each class."
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 4.1.1 (Logistic regression). Logistic regression is a classification method that computes a weighted sum of the features, exactly as linear regression does, and then passes this score through the sigmoid function to obtain the probability that the example belongs to the positive class."
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "Sigmoid function. The sigmoid (or logistic) function converts any real number into a value strictly between 0 and 1. Large positive scores map close to 1, large negative scores close to 0, and a score of zero maps to exactly one half:"
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "sigmoid(z) = 1 1 + e−z . (4.1.1)"
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "Odds and log-odds. The odds of an event are its probability divided by the probability that it does not happen; odds of 3 mean “three times as likely to happen as not”. The log-odds is the natural logarithm of the odds. In logistic regression the weighted score is exactly the log-odds of the positive class, so each weight describes how a feature multiplies the odds."
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "Decision threshold. The decision threshold is the probability above which a classifier assigns the positive class. The default is one half, but it can be raised to reduce false alarms or lowered to catch more positives, depending on the costs of each kind of error."
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 4.1.2 (Decision boundary). The decision boundary is the surface in feature space that separates the regions assigned to different classes. For logistic regression it is a straight line in two dimensions, a flat plane in three, and a hyperplane in general; such a classifier is called linear."
+  },
+  {
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "kind": "prose",
+    "label": "",
+    "text": "16"
+  },
+  {
+    "page": 21,
+    "section": "4.2 Training a Classifier",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 4.2.1 (Cross-entropy loss). Cross-entropy (or log loss) is the standard loss for probabilistic classifiers. It is small when the model gives high probability to the correct class and grows without limit as the model becomes confidently wrong. Minimising cross-entropy is equivalent to maximising the likelihood of the observed labels."
+  },
+  {
+    "page": 21,
+    "section": "4.2 Training a Classifier",
+    "kind": "prose",
+    "label": "",
+    "text": "Calibration. A classifier is well calibrated if its stated probabilities match observed frequencies: among all cases to which it assigns a 70% probability, about 70% actually belong to the positive class. Calibration matters whenever probabilities, not just decisions, are used downstream."
+  },
+  {
+    "page": 21,
+    "section": "4.2 Training a Classifier",
+    "kind": "prose",
+    "label": "",
+    "text": "Linearly separable data. A dataset is linearly separable if a single straight line (or hyperplane) can divide the classes perfectly. On such data an unregularised logistic regression keeps increasing its weights indefinitely, becoming overconfident; a regularisation penalty prevents this."
+  },
+  {
+    "page": 21,
+    "section": "4.2 Training a Classifier",
+    "kind": "worked_example",
+    "label": "Worked Example: Interpreting a credit model",
+    "text": "Worked Example: Interpreting a credit model\nA logistic model for loan default gives the feature “number of late payments” a weight of 0.4. Raising a feature by one unit adds its weight to the log-odds, which multiplies the odds by about 1.5. So each additional late payment makes default roughly one and a half times as likely in odds terms, all else being equal. A weight of −0.7 on “years with current employer” would instead halve the odds for each additional year."
+  },
+  {
+    "page": 21,
+    "section": "4.3 More Than Two Classes",
+    "kind": "prose",
+    "label": "",
+    "text": "Softmax function. The softmax function turns a list of scores, one per class, into a list of probabilities that are all positive and add up to one. Higher scores receive larger probabilities, and the largest score receives the largest share."
+  },
+  {
+    "page": 22,
+    "section": "4.3 More Than Two Classes",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 4.3.1 (Softmax (multinomial) regression). Softmax regression extends logistic regression to many classes. It learns a separate weight vector for each class, computes one score per class, and converts the scores into probabilities with the softmax function. It is the standard output layer of neural-network classifiers."
+  },
+  {
+    "page": 22,
+    "section": "4.3 More Than Two Classes",
+    "kind": "prose",
+    "label": "",
+    "text": "One-versus-rest. One-versus-rest is a strategy for multiclass problems that trains one binary classifier per class, each separating that class from all the others, and predicts the class whose classifier is most confident. It allows any binary method to handle many classes."
+  },
+  {
+    "page": 22,
+    "section": "4.3 More Than Two Classes",
+    "kind": "worked_example",
+    "label": "Worked Example: From scores to probabilities",
+    "text": "Worked Example: From scores to probabilities\nA three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”. Softmax converts these to probabilities of about 66%, 24% and 10%. The model predicts “cat”, but it is noticeably less certain than the gap between the raw scores might suggest."
+  },
+  {
+    "page": 22,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "Discriminative model. A discriminative model learns the boundary between classes directly— it estimates the probability of each class given the features, without describing how the features themselves are distributed. Logistic regression, support vector machines and most neural networks are discriminative."
+  },
+  {
+    "page": 22,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "Generative model. A generative model learns how the data of each class are produced— the typical feature values for each class and how common each class is—and then uses Bayes’ theorem to decide which class most probably produced a new example. Naïve Bayes (Chapter 6) is generative."
+  },
+  {
+    "page": 22,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "Key Idea Linear and logistic regression follow the same recipe: a weighted sum of features, a function that converts the sum into a prediction of the right kind, and a loss derived from likelihood. This recipe, known as the generalised linear model, extends to counts, durations and other target types."
+  },
+  {
+    "page": 23,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 23,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "• Logistic regression converts a linear score into a probability with the sigmoid; its boundary is a hyperplane."
+  },
+  {
+    "page": 23,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "• It is trained by minimising cross-entropy; weights describe multiplicative changes in odds."
+  },
+  {
+    "page": 23,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "• Softmax regression and one-versus-rest extend binary classifiers to many classes."
+  },
+  {
+    "page": 23,
+    "section": "4.4 Generative and Discriminative Approaches",
+    "kind": "prose",
+    "label": "",
+    "text": "• Discriminative models learn boundaries; generative models learn how each class produces data."
+  },
+  {
+    "page": 23,
+    "section": "Chapter 4: Linear Models for Classification - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "4.1 Why is linear regression a poor choice for predicting a yes/no outcome?"
+  },
+  {
+    "page": 23,
+    "section": "Chapter 4: Linear Models for Classification - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "4.2 A spam filter’s threshold is raised from 0.5 to 0.9. What happens to false alarms and to missed spam?"
+  },
+  {
+    "page": 23,
+    "section": "Chapter 4: Linear Models for Classification - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "4.3 A weight of 0.7 in a logistic model multiplies the odds by about 2. Explain what this means in plain language."
+  },
+  {
+    "page": 23,
+    "section": "Chapter 4: Linear Models for Classification - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "4.4 Name one situation where a generative classifier might be preferred over a discriminative one."
+  },
+  {
+    "page": 24,
+    "section": "Chapter 5: Model Evaluation and Selection",
+    "kind": "prose",
+    "label": "",
+    "text": "A model is only as trustworthy as the procedure used to evaluate it. Many models have failed in practice not because the algorithm was poor but because their performance was measured on data that had, directly or indirectly, influenced training. This chapter explains how to split data, which measures to report, and how to choose between models without fooling ourselves."
+  },
+  {
+    "page": 24,
+    "section": "5.1 Splitting the Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Training set. The training set is the portion of the data used to fit the model’s parameters. The model is allowed to see and adapt to every example in it."
+  },
+  {
+    "page": 24,
+    "section": "5.1 Splitting the Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Validation set. The validation set is a separate portion of the data, not used for fitting, that is used to compare candidate models and choose hyperparameters. Because decisions are made by looking at it, it gradually becomes less reliable as an estimate of true performance."
+  },
+  {
+    "page": 24,
+    "section": "5.1 Splitting the Data",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.1.1 (Test set). The test set is a final portion of the data, kept completely untouched until all modelling decisions have been made, and used exactly once to estimate how the chosen model will perform on genuinely new data."
+  },
+  {
+    "page": 24,
+    "section": "5.1 Splitting the Data",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.1.2 (Data leakage). Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it."
+  },
+  {
+    "page": 24,
+    "section": "5.1 Splitting the Data",
+    "kind": "prose",
+    "label": "",
+    "text": "Avoid data leakage Every step that learns anything from data—scaling, filling missing values, selecting features—must be fitted on the training portion only and then applied unchanged to validation and test data. For time-ordered data, always train on the past and evaluate on the future."
+  },
+  {
+    "page": 24,
+    "section": "5.2 Cross-Validation",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.2.1 (k-fold cross-validation). k-fold cross-validation divides the training data into k equal parts, called folds. The model is trained k times, each time holding out a different fold for evaluation and training on the rest. The k scores are averaged to give a more reliable estimate than a single split (Figure 5.2.1)."
+  },
+  {
+    "page": 24,
+    "section": "5.2 Cross-Validation",
+    "kind": "prose",
+    "label": "",
+    "text": "20"
+  },
+  {
+    "page": 25,
+    "section": "5.2 Cross-Validation",
+    "kind": "prose",
+    "label": "",
+    "text": "Stratified cross-validation. Stratified cross-validation builds the folds so that each one contains the same proportion of every class as the full dataset. It is essential when some classes are rare."
+  },
+  {
+    "page": 25,
+    "section": "5.2 Cross-Validation",
+    "kind": "prose",
+    "label": "",
+    "text": "Leave-one-out cross-validation. Leave-one-out cross-validation is the extreme case in which each fold contains a single example. It uses the data as fully as possible but requires training as many models as there are examples."
+  },
+  {
+    "page": 25,
+    "section": "5.2 Cross-Validation",
+    "kind": "prose",
+    "label": "",
+    "text": "Nested cross-validation. Nested cross-validation places one cross-validation loop, used to tune hyperparameters, inside another, used to estimate final performance. It prevents the optimistic bias that arises when the same folds are used both to choose a model and to report its score."
+  },
+  {
+    "page": 25,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.3.1 (Confusion matrix). A confusion matrix is a table that counts, for every combination of true class and predicted class, how many examples fall into that combination. Its diagonal holds correct predictions; every off-diagonal cell is a specific kind of mistake."
+  },
+  {
+    "page": 25,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "prose",
+    "label": "",
+    "text": "True/false positives and negatives. In a binary problem, a true positive is a positive case correctly flagged; a false positive (or false alarm) is a negative case wrongly flagged; a false negative (or miss) is a positive case not flagged; and a true negative is a negative case correctly left alone."
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.3.2 (Precision). Precision is the fraction of cases flagged as positive that really are positive. It answers: “When the model raises an alarm, how often is it right?”"
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.3.3 (Recall). Recall (or sensitivity) is the fraction of truly positive cases that the model manages to flag. It answers: “Of all the cases we needed to find, how many did we find?”"
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "prose",
+    "label": "",
+    "text": "Specificity. Specificity is the fraction of truly negative cases that the model correctly leaves unflagged."
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "prose",
+    "label": "",
+    "text": "F1 score. The F1 score combines precision and recall into one number using their harmonic mean. It is high only when both are high, making it a good single summary for imbalanced problems."
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "worked_example",
+    "label": "Worked Example: Why accuracy can mislead",
+    "text": "Worked Example: Why accuracy can mislead\nA fraud detector is tested on 10 000 transactions, 100 of which are fraudulent. It flags 120 transactions, 80 of them truly fraudulent. Accuracy is 99.4%, precision is 67% (80 of 120 alarms are real), recall is 80% (80 of 100 frauds caught), and F1 is about 73%. A useless model that never flags anything would still score 99.0% accuracy—but 0% recall. On imbalanced data, always report precision and recall."
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 5.3.4 (ROC curve). The receiver operating characteristic (ROC) curve shows how a classifier’s rate of true positives and rate of false alarms change together as its decision threshold is moved from strict to lenient (Figure 5.3.1). A curve that bows towards the top-left corner indicates a strong classifier."
+  },
+  {
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "kind": "prose",
+    "label": "",
+    "text": "AUC. The area under the ROC curve (AUC) summarises the curve in one number between 0.5 and 1. It equals the probability that the model gives a randomly chosen positive case a higher score than a randomly chosen negative case: 0.5 is random guessing, 1.0 is perfect ranking."
+  },
+  {
+    "page": 26,
+    "section": "5.4 Choosing Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "Grid search. Grid search tries every combination of hyperparameter values from a predefined list and keeps the one with the best validation score. It is simple but becomes very expensive as the number of hyperparameters grows."
+  },
+  {
+    "page": 26,
+    "section": "5.4 Choosing Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "Random search. Random search tries randomly chosen combinations of hyperparameter values. For the same budget it usually finds better settings than a grid, because in most"
+  },
+  {
+    "page": 27,
+    "section": "5.4 Choosing Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "problems only a few hyperparameters really matter."
+  },
+  {
+    "page": 27,
+    "section": "5.4 Choosing Hyperparameters",
+    "kind": "prose",
+    "label": "",
+    "text": "Bayesian optimisation. Bayesian optimisation builds a statistical model of how the validation score depends on the hyperparameters and uses it to choose the next combination most likely to improve on the best so far. It is efficient when each training run is costly."
+  },
+  {
+    "page": 27,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "prose",
+    "label": "",
+    "text": "Learning curve. A learning curve plots training and validation error against training time or the amount of training data. The size and trend of the gap between the two curves reveal whether a model is underfitting or overfitting."
+  },
+  {
+    "page": 27,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "prose",
+    "label": "",
+    "text": "Early stopping. Early stopping halts iterative training at the point where validation error stops improving and keeps the best model seen so far. It is a simple and highly effective way to prevent overfitting (Figure 5.5.1)."
+  },
+  {
+    "page": 28,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 28,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "prose",
+    "label": "",
+    "text": "• Keep training, validation and test data separate; use the test set once."
+  },
+  {
+    "page": 28,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "prose",
+    "label": "",
+    "text": "• Fit every preprocessing step on training data only to avoid leakage."
+  },
+  {
+    "page": 28,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "prose",
+    "label": "",
+    "text": "• Use cross-validation when data are limited."
+  },
+  {
+    "page": 28,
+    "section": "5.5 Diagnosing Problems",
+    "kind": "prose",
+    "label": "",
+    "text": "• Choose measures that match the problem; on imbalanced data, rely on precision, recall, F1 and AUC."
+  },
+  {
+    "page": 28,
+    "section": "Chapter 5: Model Evaluation and Selection - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "5.1 The fraud model’s threshold is lowered and it now flags 300 transactions, 95 of them fraudulent. Calculate its precision and recall."
+  },
+  {
+    "page": 28,
+    "section": "Chapter 5: Model Evaluation and Selection - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "5.2 Explain why scaling features before splitting the data leaks information."
+  },
+  {
+    "page": 28,
+    "section": "Chapter 5: Model Evaluation and Selection - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "5.3 You have six hyperparameters and budget for 60 training runs. Why might random search beat a grid?"
+  },
+  {
+    "page": 28,
+    "section": "Chapter 5: Model Evaluation and Selection - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "5.4 What AUC would a model that outputs random scores achieve, and why?"
+  },
+  {
+    "page": 29,
+    "section": "6 Nearest Neighbours and Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "This chapter presents two classic classifiers built on opposite philosophies. k-nearest neighbours makes almost no assumptions about the data and simply remembers the training examples. Naïve Bayes makes one strong simplifying assumption and in return learns from a single pass over the data. Both remain valuable baselines."
+  },
+  {
+    "page": 29,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 6.1.1 (k-nearest neighbours). k-nearest neighbours (k-NN) is a method that predicts the target of a new example by finding the k training examples most similar to it. For classification it returns the most common class among those neighbours; for regression it returns the average of their targets."
+  },
+  {
+    "page": 29,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "Instance-based (lazy) learning. An instance-based or lazy learner does no work during training beyond storing the examples. All computation is postponed until a prediction is requested, when the stored examples are consulted directly. k-NN is the standard example."
+  },
+  {
+    "page": 29,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "Majority vote. A majority vote assigns the class that occurs most often among a group of examples or models. In a weighted vote, closer or more reliable voters count for more, which also helps to break ties."
+  },
+  {
+    "page": 29,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "Number of neighbours. The number of neighbours, k, is the key hyperparameter of k-NN. A small k follows every local detail of the data, including noise; a large k averages over a wide area and produces smoother but less detailed boundaries (Figure 6.1.1)."
+  },
+  {
+    "page": 29,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "25"
+  },
+  {
+    "page": 30,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "Euclidean, Manhattan and cosine distance. The Euclidean distance is the straight-line distance between two points. The Manhattan distance adds up the differences along each feature separately, like walking along city blocks. The cosine distance compares only the directions of two vectors, ignoring their lengths, and is widely used for text and embeddings."
+  },
+  {
+    "page": 30,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "Feature scaling. Feature scaling puts all features on comparable numeric ranges before distances are computed. Without it, a feature measured in thousands (such as income) would overwhelm one measured in single digits (such as number of children), regardless of which is more informative."
+  },
+  {
+    "page": 30,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "worked_example",
+    "label": "Worked Example: Classifying a new customer",
+    "text": "Worked Example: Classifying a new customer\nA bank stores past customers described by scaled income and scaled credit history, each labelled “repaid” or “defaulted”. For a new applicant, it finds the five most similar past customers: four repaid and one defaulted. With k = 5 the applicant is classified as likely to repay, and the vote fraction—four in five—gives a rough confidence of 80%."
+  },
+  {
+    "page": 30,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 6.1.2 (Curse of dimensionality). The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that any realistic dataset covers it only sparsely, and the distances between points become nearly equal, so that the idea of a “nearest” neighbour loses its meaning."
+  },
+  {
+    "page": 30,
+    "section": "6.1 k-Nearest Neighbours",
+    "kind": "prose",
+    "label": "",
+    "text": "Approximate nearest-neighbour search. Approximate nearest-neighbour search uses specialised index structures to find points that are very close to—but not guaranteed to be exactly—the nearest neighbours, trading a tiny loss of accuracy for very large gains in speed. It underpins modern similarity search and vector databases."
+  },
+  {
+    "page": 30,
+    "section": "6.2 Naïve Bayes",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 6.2.1 (Naïve Bayes classifier). A Naïve Bayes classifier is a generative classifier that applies Bayes’ theorem to estimate how probable each class is for a new example, under the simplifying assumption that all features are independent of one another once the class is known."
+  },
+  {
+    "page": 30,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "Naïve independence assumption. The naïve independence assumption states that, within each class, knowing the value of one feature tells us nothing about the value of any other. It is"
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "almost never exactly true, but it allows the model to be learned from simple per-feature counts and averages."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "Prior and posterior probability. The prior probability of a class is how common it is before any features are examined—for example, the proportion of all e-mails that are spam. The posterior probability is the updated probability of the class after the features of a specific example have been taken into account."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "Gaussian, Bernoulli and multinomial Naïve Bayes. These variants differ in how they model each feature within a class. Gaussian Naïve Bayes assumes continuous features follow a bell curve; Bernoulli Naïve Bayes models whether each feature is present or absent; multinomial Naïve Bayes models how many times each feature occurs, as with word counts in a document."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 6.2.2 (Laplace smoothing). Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "worked_example",
+    "label": "Worked Example: Filtering a message",
+    "text": "Worked Example: Filtering a message\nIn a training set, 40% of messages are spam. The word “offer” appears in most spam but few genuine messages; the word “meeting” appears in many genuine messages and almost no spam. A new message contains “offer” but not “meeting”. Both clues point the same way, so multiplying the prior by the per-word evidence for each class leaves spam roughly four times more probable than genuine mail. The message is classified as spam with a posterior probability of about 80%."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "Probability calibration. Probability calibration is the agreement between a model’s stated probabilities and actual outcome frequencies. Naïve Bayes usually ranks examples well but is poorly calibrated: because it treats correlated clues as independent evidence, it tends to be overconfident."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "• k-NN predicts from the labels of the most similar training examples; k controls smoothness."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "• Distance-based methods require scaling and suffer from the curse of dimensionality."
+  },
+  {
+    "page": 31,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "• Naïve Bayes combines class priors with per-feature evidence under an independence"
+  },
+  {
+    "page": 32,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "assumption."
+  },
+  {
+    "page": 32,
+    "section": "6.2 Naïve Bayes",
+    "kind": "prose",
+    "label": "",
+    "text": "• Laplace smoothing prevents unseen values from vetoing a class."
+  },
+  {
+    "page": 32,
+    "section": "6 Nearest Neighbours and Naïve Bayes - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "6.1 Why does k-NN with a single neighbour always classify the training data perfectly?"
+  },
+  {
+    "page": 32,
+    "section": "6 Nearest Neighbours and Naïve Bayes - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "6.2 Give an example of two features that clearly violate the naïve independence assumption."
+  },
+  {
+    "page": 32,
+    "section": "6 Nearest Neighbours and Naïve Bayes - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "6.3 Explain why scaling is essential for k-NN but unnecessary for Naïve Bayes."
+  },
+  {
+    "page": 32,
+    "section": "6 Nearest Neighbours and Naïve Bayes - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "6.4 Without Laplace smoothing, what happens when a test e-mail contains a word never seen in spam?"
+  },
+  {
+    "page": 33,
+    "section": "7 Trees, Ensembles and Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "This chapter covers three of the most effective families of supervised learners for structured, tabular data. Decision trees are easy to read and handle mixed feature types. Ensembles of trees—random forests and gradient boosting—are often the most accurate off-the-shelf models available. Support vector machines bring a geometric view of classification and the powerful idea of kernels."
+  },
+  {
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 7.1.1 (Decision tree). A decision tree is a model that makes predictions by asking a sequence of simple yes/no questions about the features, each answer leading to the next question, until a final answer is reached. It is drawn as an upside-down tree (Figure 7.1.1)."
+  },
+  {
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "Root, internal node and leaf. The root is the first question asked. Each internal node is a later question, usually of the form “is this feature above a threshold?”. Each leaf is an end point that holds a prediction—a class for classification, an average value for regression."
+  },
+  {
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "Split. A split is the question asked at a node, which divides the examples reaching that node into groups. Tree-building algorithms choose, at each node, the feature and threshold whose split best separates the classes."
+  },
+  {
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "Impurity. Impurity measures how mixed the classes are within a group of examples. It is zero when all examples share one class and largest when the classes are evenly mixed (Figure 7.1.2). The two most common measures are entropy and the Gini index."
+  },
+  {
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "Entropy. Entropy, borrowed from information theory, measures the average uncertainty about the class of an example drawn at random from a group. It is measured in bits: a group"
+  },
+  {
+    "page": 33,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "29"
+  },
+  {
+    "page": 34,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "split evenly between two classes has an entropy of one bit; a pure group has zero."
+  },
+  {
+    "page": 34,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "Gini index. The Gini index is the probability that two examples drawn at random from a group belong to different classes. It behaves very similarly to entropy and is slightly faster to compute."
+  },
+  {
+    "page": 34,
+    "section": "7.1 Decision Trees",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 7.1.2 (Information gain). Information gain is the reduction in impurity achieved by a split: the impurity of the parent group minus the size-weighted average impurity of the child groups. The tree-building algorithm greedily chooses the split with the largest gain at every node."
+  },
+  {
+    "page": 34,
+    "section": "7.1 Decision Trees",
+    "kind": "prose",
+    "label": "",
+    "text": "Pruning. Pruning limits the size of a tree to prevent overfitting. Pre-pruning stops growth early, for example by capping depth or requiring a minimum number of examples per leaf. Post-pruning grows a full tree and then removes branches that do not improve validation performance."
+  },
+  {
+    "page": 34,
+    "section": "7.2 Ensemble Methods",
+    "kind": "prose",
+    "label": "",
+    "text": "Ensemble. An ensemble is a model formed by combining the predictions of several individual models, called base learners, usually by averaging or voting. A well-built ensemble is more accurate and more stable than any of its members, provided the members are reasonably accurate and make different mistakes."
+  },
+  {
+    "page": 34,
+    "section": "7.2 Ensemble Methods",
+    "kind": "prose",
+    "label": "",
+    "text": "Bootstrap sample. A bootstrap sample is a new dataset of the same size as the original, created by drawing examples at random with replacement. Some examples appear several times and about a third do not appear at all; these are called out-of-bag examples."
+  },
+  {
+    "page": 34,
+    "section": "7.2 Ensemble Methods",
+    "kind": "prose",
+    "label": "",
+    "text": "Bagging. Bagging (bootstrap aggregating) trains each base learner on its own bootstrap sample and averages their predictions. Because each learner sees slightly different data, their errors partly cancel, reducing variance."
+  },
+  {
+    "page": 34,
+    "section": "7.2 Ensemble Methods",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 7.2.1 (Random forest). A random forest is a bagged ensemble of decision trees in which, at every split, each tree may consider only a random subset of the features. This extra randomness makes the trees more different from one another and the ensemble"
+  },
+  {
+    "page": 35,
+    "section": "7.2 Ensemble Methods",
+    "kind": "prose",
+    "label": "",
+    "text": "more accurate. Random forests are robust, need little tuning and are a strong default for tabular data."
+  },
+  {
+    "page": 35,
+    "section": "7.2 Ensemble Methods",
+    "kind": "prose",
+    "label": "",
+    "text": "Feature importance. Feature importance is a score indicating how much each feature contributes to a model’s predictions, for example by how much it reduces impurity across all the splits in which it is used, or by how much accuracy drops when its values are randomly shuffled."
+  },
+  {
+    "page": 35,
+    "section": "7.2 Ensemble Methods",
+    "kind": "prose",
+    "label": "",
+    "text": "Boosting. Boosting builds an ensemble sequentially. Each new base learner concentrates on the examples that the ensemble built so far still gets wrong, so the combined model improves step by step. Boosting mainly reduces bias."
+  },
+  {
+    "page": 35,
+    "section": "7.2 Ensemble Methods",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 7.2.2 (Gradient boosting). Gradient boosting is the most widely used form of boosting. Each new small tree is trained to predict the remaining errors of the current ensemble, and its contribution is scaled down by a shrinkage factor (learning rate) before being added. Popular implementations such as XGBoost, LightGBM and CatBoost frequently deliver the best accuracy on tabular data."
+  },
+  {
+    "page": 35,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "Hyperplane. A hyperplane is the generalisation of a straight line to any number of dimensions: a line in two dimensions, a flat plane in three, and a flat surface of one fewer dimension in general. It divides the space into two halves."
+  },
+  {
+    "page": 35,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "Margin. The margin of a linear classifier is the width of the empty corridor between its decision boundary and the nearest training examples of either class. A wider margin leaves more room for error on new data and tends to generalise better."
+  },
+  {
+    "page": 35,
+    "section": "7.3 Support Vector Machines",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 7.3.1 (Support vector machine). A support vector machine (SVM) is a classifier that, among all boundaries that separate the classes, chooses the one with the widest possible margin. Its decision depends only on the few training examples closest to the boundary."
+  },
+  {
+    "page": 35,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "Support vectors. Support vectors are the training examples that lie on the edge of the margin or inside it. They alone determine the position of the boundary; all other examples could be removed without changing the model (Figure 7.3.1, left)."
+  },
+  {
+    "page": 35,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "Soft margin. A soft-margin SVM allows some training examples to fall inside the margin or on the wrong side, paying a penalty for each violation. The hyperparameter C sets the price"
+  },
+  {
+    "page": 36,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "of violations: a large C fits the training data tightly; a small C prefers a wide, tolerant margin."
+  },
+  {
+    "page": 36,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "Hinge loss. Hinge loss is the loss used by SVMs. It is zero for examples classified correctly with room to spare, and grows steadily for examples that are inside the margin or misclassified."
+  },
+  {
+    "page": 36,
+    "section": "7.3 Support Vector Machines",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 7.3.2 (Kernel and the kernel trick). A kernel is a similarity function that behaves like a dot product in some richer, transformed feature space. The kernel trick lets an algorithm that relies only on dot products, such as the SVM, work in that richer space without ever computing the transformation explicitly, allowing curved decision boundaries at modest cost."
+  },
+  {
+    "page": 36,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "Key Idea Kernels let linear algorithms learn nonlinear patterns. Any method that can be written in terms of similarities between pairs of examples—including ridge regression and principal component analysis—can be “kernelised” in the same way."
+  },
+  {
+    "page": 37,
+    "section": "7.3 Support Vector Machines",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 37,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "• Decision trees split greedily to reduce impurity; pruning controls overfitting."
+  },
+  {
+    "page": 37,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "• Random forests average many decorrelated trees; boosting adds trees that correct earlier errors."
+  },
+  {
+    "page": 37,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "• SVMs choose the widest-margin boundary; C trades margin width against training errors."
+  },
+  {
+    "page": 37,
+    "section": "7.3 Support Vector Machines",
+    "kind": "prose",
+    "label": "",
+    "text": "• Kernels give linear methods nonlinear power."
+  },
+  {
+    "page": 37,
+    "section": "7 Trees, Ensembles and Support Vector Machines - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "7.1 Why are single decision trees unstable, and how do random forests fix this?"
+  },
+  {
+    "page": 37,
+    "section": "7 Trees, Ensembles and Support Vector Machines - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "7.2 Explain why boosting uses shallow trees while random forests use deep ones."
+  },
+  {
+    "page": 37,
+    "section": "7 Trees, Ensembles and Support Vector Machines - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "7.3 What happens to the SVM boundary if a training example far from the margin is deleted?"
+  },
+  {
+    "page": 37,
+    "section": "7 Trees, Ensembles and Support Vector Machines - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "7.4 Describe the effect of making the RBF kernel width very small."
+  },
+  {
+    "page": 38,
+    "section": "Chapter 8: Neural Networks",
+    "kind": "prose",
+    "label": "",
+    "text": "Neural networks build complex functions by connecting many simple units. A single artificial neuron is little more than a linear model followed by a nonlinear function; the power of a network comes from stacking such units in layers. With enough data and computing power, deep networks have become the leading approach for images, speech and language."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 8.1.1 (Artificial neuron). An artificial neuron (or unit) computes a weighted sum of its inputs, adds a bias, and passes the result through an activation function to produce a single output. It is loosely inspired by biological neurons, which combine incoming signals and fire when stimulated enough."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "prose",
+    "label": "",
+    "text": "Perceptron. The perceptron is the earliest neural model: a single neuron whose output is 1 if its weighted sum exceeds a threshold and 0 otherwise. Its learning rule adjusts the weights only when it makes a mistake, and is guaranteed to succeed whenever the classes can be separated by a straight line."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "prose",
+    "label": "",
+    "text": "XOR problem. The XOR problem asks a model to output “yes” when exactly one of two binary inputs is on. No single straight line can separate these cases, so a single perceptron cannot solve it. The problem showed that hidden layers are needed for nonlinear patterns."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "prose",
+    "label": "",
+    "text": "Layer. A layer is a group of neurons that all receive the same inputs and operate in parallel. The input layer holds the features, the output layer produces the prediction, and any layers in between are hidden layers, so called because their values are never directly observed."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 8.1.2 (Multi-layer perceptron). A multi-layer perceptron (MLP), or feed-forward network, is a network of fully connected layers in which information flows in one direction, from input through hidden layers to output (Figure 8.1.1). It can be viewed as a linear model whose input features are themselves learned."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "prose",
+    "label": "",
+    "text": "Deep learning. Deep learning is machine learning with neural networks that have many hidden layers. Each successive layer builds more abstract features from the previous one—for images, edges become textures, textures become parts, and parts become objects."
+  },
+  {
+    "page": 38,
+    "section": "8.1 From Neurons to Networks",
+    "kind": "prose",
+    "label": "",
+    "text": "34"
+  },
+  {
+    "page": 39,
+    "section": "8.2 Activation Functions",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 8.2.1 (Activation function). An activation function is the nonlinear function applied to each neuron’s weighted sum. Without it, any number of stacked layers would collapse into a single linear model; with it, networks can represent highly nonlinear patterns."
+  },
+  {
+    "page": 39,
+    "section": "8.2 Activation Functions",
+    "kind": "prose",
+    "label": "",
+    "text": "ReLU. The rectified linear unit (ReLU) outputs its input unchanged when it is positive and zero otherwise. It is cheap to compute and does not weaken learning signals for positive inputs, making it the default choice for hidden layers."
+  },
+  {
+    "page": 39,
+    "section": "8.2 Activation Functions",
+    "kind": "prose",
+    "label": "",
+    "text": "Sigmoid and tanh. The sigmoid squashes its input into the range 0 to 1, and tanh into the range −1 to 1. Both flatten out for large inputs, which can slow learning in deep networks, but the sigmoid remains the natural output for yes/no predictions."
+  },
+  {
+    "page": 40,
+    "section": "8.3 How Networks Learn",
+    "kind": "prose",
+    "label": "",
+    "text": "Forward pass. The forward pass is the computation of a network’s output from an input: each layer in turn receives the previous layer’s outputs, forms weighted sums, applies its activation function, and passes the results on."
+  },
+  {
+    "page": 40,
+    "section": "8.3 How Networks Learn",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 8.3.1 (Back-propagation). Back-propagation is the algorithm that works out how much each weight in a network contributed to the error, so that every weight can be adjusted in the right direction. It sends an error signal backwards from the output layer through the network, applying the chain rule of calculus layer by layer, and costs only about twice as much as a forward pass."
+  },
+  {
+    "page": 40,
+    "section": "8.3 How Networks Learn",
+    "kind": "prose",
+    "label": "",
+    "text": "Epoch. An epoch is one complete pass through the entire training set. Networks are typically trained for many epochs, with the data reshuffled before each one."
+  },
+  {
+    "page": 40,
+    "section": "8.3 How Networks Learn",
+    "kind": "prose",
+    "label": "",
+    "text": "Batch size. The batch size is the number of training examples used to compute each weight update. Small batches give noisy but frequent updates; large batches give smoother but more expensive ones."
+  },
+  {
+    "page": 40,
+    "section": "8.3 How Networks Learn",
+    "kind": "worked_example",
+    "label": "Worked Example: One training step in words",
+    "text": "Worked Example: One training step in words\nA network predicts a house is worth $250 000; it sold for $230 000. The forward pass produced this prediction. The loss records an error of $20 000. Back-propagation then traces the error backwards: the output weights that pushed the prediction up are told to shrink slightly, and the hidden units that fed them are told how they, in turn, should change. After the update, the same house would be predicted a little closer to its true price. Repeating this over millions of examples is how a network learns."
+  },
+  {
+    "page": 40,
+    "section": "8.4 Training Networks Well",
+    "kind": "prose",
+    "label": "",
+    "text": "Weight initialisation. Weight initialisation is the choice of starting values for a network’s weights. They must be small, random and appropriately scaled to the size of each layer, so that units begin by learning different things and signals neither explode nor fade as they pass through the layers."
+  },
+  {
+    "page": 40,
+    "section": "8.4 Training Networks Well",
+    "kind": "prose",
+    "label": "",
+    "text": "Vanishing and exploding gradients. Vanishing gradients occur when learning signals become so small as they travel backwards through many layers that the early layers barely learn. Exploding gradients are the opposite problem, where signals grow uncontrollably. Careful initialisation, ReLU activations, normalisation and residual connections all help."
+  },
+  {
+    "page": 41,
+    "section": "8.4 Training Networks Well",
+    "kind": "prose",
+    "label": "",
+    "text": "Batch normalisation. Batch normalisation rescales the values flowing through a layer so that they have a consistent average and spread within each mini-batch. It stabilises and speeds up training of deep networks."
+  },
+  {
+    "page": 41,
+    "section": "8.4 Training Networks Well",
+    "kind": "prose",
+    "label": "",
+    "text": "Residual connection. A residual (or skip) connection adds a layer’s input directly to its output, so that the layer only needs to learn a correction. Residual connections make it possible to train networks with hundreds of layers."
+  },
+  {
+    "page": 41,
+    "section": "8.4 Training Networks Well",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 8.4.1 (Dropout). Dropout is a regularisation technique that randomly switches off a fraction of the units during each training step, forcing the network not to rely on any single unit. All units are used when making predictions."
+  },
+  {
+    "page": 41,
+    "section": "8.4 Training Networks Well",
+    "kind": "prose",
+    "label": "",
+    "text": "Data augmentation. Data augmentation creates additional training examples by applying realistic transformations to existing ones—flipping, cropping or recolouring images, or adding noise to audio—so that the model learns to ignore variations that do not change the correct answer."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "Convolutional neural network. A convolutional neural network (CNN) slides small learned filters across an image, detecting the same local pattern wherever it appears. Sharing filters across positions makes CNNs efficient and naturally suited to images, video and other grid-like data."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "Recurrent neural network. A recurrent neural network (RNN) processes a sequence one element at a time while carrying forward an internal memory of what it has seen. Variants such as LSTMs and GRUs were long the standard for text, speech and time series."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 8.5.1 (Attention and the transformer). Attention is a mechanism that lets each element of a sequence directly weigh the relevance of every other element when computing its representation. The transformer is an architecture built almost entirely from attention layers; it underlies most modern language models and is increasingly used for images and audio."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "Inductive bias. The inductive bias of a model is the set of built-in assumptions that guide it towards certain solutions—for example, a CNN’s assumption that nearby pixels are related and that a pattern means the same thing wherever it appears."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "• Neurons compute weighted sums followed by activations; layers of neurons form networks."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "• Hidden layers and nonlinear activations allow networks to learn complex patterns."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "• Back-propagation efficiently assigns responsibility for errors to every weight."
+  },
+  {
+    "page": 41,
+    "section": "8.5 Specialised Architectures",
+    "kind": "prose",
+    "label": "",
+    "text": "• Initialisation, normalisation, residual connections and regularisation make deep networks trainable and reliable."
+  },
+  {
+    "page": 42,
+    "section": "Chapter 8: Neural Networks - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "8.1 Explain why a network without activation functions is no more powerful than linear regression."
+  },
+  {
+    "page": 42,
+    "section": "Chapter 8: Neural Networks - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "8.2 Why must initial weights be random rather than all equal?"
+  },
+  {
+    "page": 42,
+    "section": "Chapter 8: Neural Networks - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "8.3 Suggest two data augmentations suitable for photographs of handwritten digits, and one that would be harmful."
+  },
+  {
+    "page": 42,
+    "section": "Chapter 8: Neural Networks - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "8.4 Which architecture would you choose for classifying medical images, and why?"
+  },
+  {
+    "page": 43,
+    "section": "9 Unsupervised Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Most of the world’s data carry no labels. Unsupervised learning looks for structure in the inputs alone: natural groupings, compact descriptions, and unusual cases. These methods are used to explore data, compress it, visualise it and prepare it for supervised models."
+  },
+  {
+    "page": 43,
+    "section": "9.1 Clustering",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 9.1.1 (Clustering). Clustering is the task of dividing a set of examples into groups, called clusters, so that examples within the same cluster are more similar to one another than to examples in other clusters."
+  },
+  {
+    "page": 43,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "Centroid. A centroid is the average position of all examples in a cluster—its centre of mass. It serves as the cluster’s representative or prototype."
+  },
+  {
+    "page": 43,
+    "section": "9.1 Clustering",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 9.1.2 (k-means clustering). k-means is a clustering method that partitions the data into a chosen number, k, of clusters by alternating two steps: assign every example to its nearest centroid, then move each centroid to the average of the examples assigned to it. The steps repeat until the assignments stop changing."
+  },
+  {
+    "page": 43,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "Within-cluster sum of squares. The within-cluster sum of squares (also called inertia) adds up the squared distance from every example to the centroid of its cluster. It measures how compact the clusters are and is the quantity k-means tries to minimise."
+  },
+  {
+    "page": 43,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "Local optimum and initialisation. k-means always settles down, but possibly at a local optimum—a reasonable but not the best grouping—depending on where the centroids start. The k-means++ initialisation spreads the starting centroids apart and greatly reduces this risk; running the algorithm several times and keeping the best result is standard practice."
+  },
+  {
+    "page": 43,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "39"
+  },
+  {
+    "page": 44,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "Elbow method and silhouette score. The elbow method plots the within-cluster sum of squares against the number of clusters and looks for the point where adding clusters stops giving large improvements. The silhouette score measures, for each example, how much closer it is to its own cluster than to the nearest other cluster; higher average silhouettes indicate better-separated clusters."
+  },
+  {
+    "page": 44,
+    "section": "9.1 Clustering",
+    "kind": "worked_example",
+    "label": "Worked Example: Segmenting customers",
+    "text": "Worked Example: Segmenting customers\nA retailer describes each customer by scaled annual spend and scaled visit frequency, then runs k-means with three clusters. The result reveals three segments: frequent high spenders, occasional high spenders, and frequent low spenders. Each centroid summarises a typical customer of its segment and can guide a different marketing approach."
+  },
+  {
+    "page": 44,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "Hierarchical clustering. Hierarchical clustering builds a tree of nested clusters, either by repeatedly merging the two closest groups (agglomerative) or by repeatedly splitting groups (divisive). Cutting the tree at different heights yields different numbers of clusters."
+  },
+  {
+    "page": 44,
+    "section": "9.1 Clustering",
+    "kind": "prose",
+    "label": "",
+    "text": "Density-based clustering. Density-based clustering, such as DBSCAN, defines clusters as regions where examples are densely packed, separated by sparser regions. It can find clusters of any shape and automatically labels isolated points as noise."
+  },
+  {
+    "page": 44,
+    "section": "9.2 Gaussian Mixture Models",
+    "kind": "prose",
+    "label": "",
+    "text": "Mixture model. A mixture model describes data as coming from several distinct sources, called components, each with its own distribution. Every example is assumed to have been produced by one component, chosen at random according to fixed mixing proportions."
+  },
+  {
+    "page": 44,
+    "section": "9.2 Gaussian Mixture Models",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 9.2.1 (Gaussian mixture model). A Gaussian mixture model (GMM) is a mixture model in which each component is a Gaussian (bell-shaped) distribution with its own centre, spread and orientation. It can describe elliptical clusters of different sizes and gives each example a probability of belonging to each cluster."
+  },
+  {
+    "page": 44,
+    "section": "9.2 Gaussian Mixture Models",
+    "kind": "prose",
+    "label": "",
+    "text": "Soft and hard assignment. A hard assignment places each example in exactly one cluster, as k-means does. A soft assignment instead gives each example a degree of membership in every cluster—for instance 70% in one and 30% in another—as a Gaussian mixture does. These membership probabilities are called responsibilities."
+  },
+  {
+    "page": 44,
+    "section": "9.2 Gaussian Mixture Models",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 9.2.2 (Expectation–maximisation). Expectation–maximisation (EM) is the algorithm used to fit mixture models. It alternates between estimating how responsible each component is for each example (the expectation step) and re-estimating each component’s centre, spread and proportion from the examples weighted by those responsibilities (the maximisation step). Each round improves the fit until it stabilises."
+  },
+  {
+    "page": 44,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Dimensionality reduction. Dimensionality reduction is the process of representing data with fewer features while preserving as much of the important information as possible. It aids"
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "visualisation, speeds up learning, reduces noise and helps to counter the curse of dimensionality."
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition 9.3.1 (Principal component analysis). Principal component analysis (PCA) finds new, uncorrelated axes—the principal components—ordered by how much of the data’s variation lies along each. Keeping only the first few components gives a compact description of the data that retains most of its variation."
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Principal component. A principal component is a direction in feature space. The first is the direction along which the data vary most; each later one is the direction of greatest remaining variation that is perpendicular to all earlier ones (Figure 9.3.1, left)."
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Explained variance. The explained variance of a principal component is the share of the data’s total variation that lies along it. A scree plot displays these shares in order and helps decide how many components to keep (Figure 9.3.1, right)."
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "worked_example",
+    "label": "Worked Example: Compressing images",
+    "text": "Worked Example: Compressing images\nEach small image of a handwritten digit is described by 64 pixel values. PCA shows that about 20 principal components account for 90% of the variation across the images. Replacing the 64 raw pixels with these 20 components shrinks the data by two-thirds, removes much of the pixel noise, and usually leaves classification accuracy almost unchanged."
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Reconstruction error. Reconstruction error is the difference between the original data and the approximation rebuilt from a reduced representation. Keeping more components lowers it; the goal is to find the smallest representation whose reconstruction error is acceptable."
+  },
+  {
+    "page": 45,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Nonlinear embedding. A nonlinear embedding, produced by methods such as t-SNE and UMAP, maps high-dimensional data to two or three dimensions while trying to keep similar examples close together. These methods are excellent for visualising clusters but distort global distances, so they are used for exploration rather than as model inputs."
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Autoencoder. An autoencoder is a neural network trained to reproduce its input at its output after squeezing it through a narrow hidden layer. The narrow layer learns a compact, nonlinear representation of the data, making autoencoders a flexible generalisation of PCA."
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "Anomaly detection. Anomaly detection is the task of identifying examples that differ markedly from the bulk of the data—fraudulent transactions, faulty sensors, unusual network traffic. Unsupervised methods flag points that lie far from every cluster, in low-density regions, or with large reconstruction error."
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "summary",
+    "label": "",
+    "text": "Chapter Summary"
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "• Clustering groups similar examples; k-means is simple and fast but assumes compact, round clusters."
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "• Gaussian mixtures give soft, elliptical clusters and are fitted by expectation– maximisation."
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "• PCA keeps the directions of greatest variation and is the standard linear dimensionality reduction."
+  },
+  {
+    "page": 46,
+    "section": "9.3 Dimensionality Reduction",
+    "kind": "prose",
+    "label": "",
+    "text": "• Scale features before any distance- or variance-based method."
+  },
+  {
+    "page": 46,
+    "section": "9 Unsupervised Learning - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "9.1 Why can the within-cluster sum of squares not be used on its own to choose the number of clusters?"
+  },
+  {
+    "page": 46,
+    "section": "9 Unsupervised Learning - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "9.2 Explain why k-means fails on two concentric rings of points, and name a method that succeeds."
+  },
+  {
+    "page": 46,
+    "section": "9 Unsupervised Learning - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "9.3 A PCA scree plot shows the first two components explain 95% of the variation. What does this suggest about the data?"
+  },
+  {
+    "page": 46,
+    "section": "9 Unsupervised Learning - Exercises",
+    "kind": "exercise",
+    "label": "",
+    "text": "9.4 Describe how PCA followed by logistic regression should be set up to avoid leaking information from the test set."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "Baseline. A baseline is the simplest reasonable model for a task—such as always predicting the average value or the most common class. It gives later, more sophisticated models a reference point against which genuine improvement can be judged."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "1. State the prediction target, the decision it supports, and the measure that reflects success."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "2. Build a trivial baseline so that later results have context."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "3. Split data into training, validation and test sets before exploration that could guide modelling; respect time order and grouping."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "4. Clean data, handle missing values and encode categories, fitting every transformation on training data only."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "5. Start with a simple, interpretable model; add complexity only when validation results justify it."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "6. Tune hyperparameters with cross-validation or a validation set."
+  },
+  {
+    "page": 47,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "43"
+  },
+  {
+    "page": 48,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "7. Compare training and validation error to diagnose underfitting and overfitting."
+  },
+  {
+    "page": 48,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "8. Inspect errors by hand: which examples fail, and why?"
+  },
+  {
+    "page": 48,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "9. Evaluate the final model once on the test set and report the uncertainty of the estimate."
+  },
+  {
+    "page": 48,
+    "section": "A.2 Project Checklist",
+    "kind": "prose",
+    "label": "",
+    "text": "10. After deployment, monitor inputs and performance for drift, and plan for retraining."
+  },
+  {
+    "page": 48,
+    "section": "A.3 Responsible Machine Learning",
+    "kind": "definition",
+    "label": "",
+    "text": "Definition A.3.1 (Algorithmic bias). Algorithmic bias is systematic unfairness in a model’s outcomes towards particular groups of people, typically inherited from historical patterns in the training data or from features that act as proxies for sensitive attributes such as gender or ethnicity."
+  },
+  {
+    "page": 48,
+    "section": "A.3 Responsible Machine Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Interpretability. Interpretability is the degree to which a person can understand why a model made a particular prediction. Inherently interpretable models, such as small trees and linear models, can be read directly; complex models are explained after the fact with tools such as feature-importance scores and example-based explanations."
+  },
+  {
+    "page": 48,
+    "section": "A.3 Responsible Machine Learning",
+    "kind": "prose",
+    "label": "",
+    "text": "Reproducibility. Reproducibility is the ability to obtain the same results by repeating an experiment with the same data, code and settings. It requires recording data versions, random seeds, software versions and every hyperparameter."
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "Readers who wish to go further, particularly into the mathematics behind the methods, may consult:"
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "• G. James, D. Witten, T. Hastie and R. Tibshirani, An Introduction to Statistical Learning, Springer — an accessible, practical next step."
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "• T. Hastie, R. Tibshirani and J. Friedman, The Elements of Statistical Learning, 2nd ed., Springer, 2009 — the statistical view in depth."
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "• C. M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006 — a thorough probabilistic treatment."
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "• K. P. Murphy, Probabilistic Machine Learning: An Introduction, MIT Press, 2022 — a modern, comprehensive reference."
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "• I. Goodfellow, Y. Bengio and A. Courville, Deep Learning, MIT Press, 2016 — foundations of neural networks."
+  },
+  {
+    "page": 48,
+    "section": "A.4 Further Reading",
+    "kind": "prose",
+    "label": "",
+    "text": "• S. Marsland, Machine Learning: An Algorithmic Perspective, 2nd ed., CRC Press, 2014 — an algorithm-centred introduction with Python code."
+  }
+]
