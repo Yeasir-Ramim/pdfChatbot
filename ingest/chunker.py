@@ -154,8 +154,10 @@ def build_chunks(
             prose_buffer = [blk]
             continue
 
-        # If buffer changes section, flush without overlap across sections
-        if prose_buffer and prose_buffer[0]["section"] != sec:
+        # If buffer changes section or PDF page, flush without overlap so citations match exact page
+        if prose_buffer and (
+            prose_buffer[0]["section"] != sec or int(prose_buffer[0]["page"]) != int(blk["page"])
+        ):
             flush_prose()
 
         # Check size budget (~350 tokens)
