@@ -1,0 +1,65 @@
+[
+  {
+    "id": "formula_bayes_theorem",
+    "label": "Equation (2.2.1)",
+    "name": "bayes_theorem",
+    "section": "2.2 Probability and Uncertainty",
+    "page": 11,
+    "formula": "P(hypothesis | evidence) = [P(evidence | hypothesis) * P(hypothesis)] / P(evidence)",
+    "text": "Formula: Bayes' theorem (Equation 2.2.1)\nP(hypothesis | evidence) = [P(evidence | hypothesis) * P(hypothesis)] / P(evidence)\nVariables:\n- P(hypothesis | evidence): posterior probability of the hypothesis after seeing evidence.\n- P(evidence | hypothesis): likelihood (probability of observing the evidence if the hypothesis holds).\n- P(hypothesis): prior probability before seeing evidence.\n- P(evidence): marginal probability of the evidence (when binary hypothesis H and not-H: P(evidence | H)*P(H) + P(evidence | not-H)*(1 - P(H))).\nWorked Example (Medical test, p. 11): 1% disease prevalence (prior = 0.01), 95% true positive rate (sensitivity = 0.95), 5% false positive rate (0.05). Out of 10,000 people: 95 ill test positive and 495 healthy test positive (590 total positives), giving posterior ~ 95/590 = 16.1%."
+  },
+  {
+    "id": "formula_gradient_descent",
+    "label": "Equation (2.3.1)",
+    "name": "gradient_descent_step",
+    "section": "2.3 Optimisation",
+    "page": 13,
+    "formula": "new_weights = old_weights - learning_rate * gradient",
+    "text": "Formula: Gradient descent update step (Equation 2.3.1)\nnew weights = old weights - learning rate * gradient\nVariables:\n- old weights: current parameter value(s) w.\n- learning rate (eta): positive hyperparameter controlling step size.\n- gradient: slope/derivative of the objective (loss) function with respect to the weights.\nIf learning rate is too small, training is slow; if too large, steps overshoot and may diverge."
+  },
+  {
+    "id": "formula_linear_model",
+    "label": "Equation (3.1.1)",
+    "name": "linear_model",
+    "section": "3.1 The Linear Model",
+    "page": 15,
+    "formula": "predicted_value = intercept + sum(weight_i * feature_i)",
+    "text": "Formula: Linear regression model (Equation 3.1.1)\nFor a single feature: predicted value = intercept + weight * feature.\nWith multiple features: predicted value = intercept + w1*x1 + w2*x2 + ...\nVariables:\n- intercept (bias term): value predicted when every feature equals zero.\n- weight (coefficient): change in prediction when that feature increases by one unit, holding all other features fixed."
+  },
+  {
+    "id": "formula_house_price_model",
+    "label": "Worked Example: House-price linear model",
+    "name": "linear_house_price",
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "formula": "price_thousands = 40 + 2.1 * area_m2 - 1.5 * age_years",
+    "text": "Formula: Fitted house-price linear model (Section 3.2, Worked Example: Reading a fitted model)\npredicted_price (in thousands of dollars, $1000) = 40 + 2.1 * area - 1.5 * age\nVariables:\n- intercept = 40 ($40,000)\n- area: house area in square metres (m2), weight = +2.1 (+$2,100 per m2)\n- age: house age in years, weight = -1.5 (-$1,500 per year)\n- residual = actual_price - predicted_price (positive means model predicted too low).\nExample in book: 100 m2, 20 years -> 40 + 2.1*100 - 1.5*20 = 220 thousand dollars ($220,000); if sold for 235, residual = +15."
+  },
+  {
+    "id": "formula_least_squares_fit_line",
+    "label": "Figure 3.2.1 Fit",
+    "name": "least_squares_line_fig_3_2_1",
+    "section": "3.2 Fitting by Least Squares",
+    "page": 16,
+    "formula": "y_hat = 1.91 * x + 3.43",
+    "text": "Formula: Fitted least-squares line in Figure 3.2.1 (Section 3.2)\ny_hat = 1.91 * x + 3.43\nMinimises the sum of squared residuals (vertical dotted segments between observations and the fitted line)."
+  },
+  {
+    "id": "formula_sigmoid",
+    "label": "Equation (4.1.1)",
+    "name": "sigmoid",
+    "section": "4.1 Logistic Regression",
+    "page": 20,
+    "formula": "sigmoid(z) = 1 / (1 + exp(-z))",
+    "text": "Formula: Sigmoid (logistic) function (Equation 4.1.1)\nsigmoid(z) = 1 / (1 + e^(-z))\nVariables:\n- z: real-valued weighted sum / log-odds score (intercept + w1*x1 + ...).\n- Output: probability strictly between 0 and 1. Large positive z -> close to 1; large negative z -> close to 0; z = 0 -> exactly 0.5 (default decision threshold).\nOdds and log-odds: odds = p / (1 - p); log-odds = ln(p / (1 - p)) = z. Adding weight w to log-odds multiplies odds by e^w."
+  },
+  {
+    "id": "formula_confusion_metrics",
+    "label": "Table 5.3.2 Formulas",
+    "name": "classification_metrics",
+    "section": "5.3 Measuring Classification Performance",
+    "page": 26,
+    "formula": "accuracy = (TP + TN) / (TP + TN + FP + FN); precision = TP / (TP + FP); recall = TP / (TP + FN); specificity = TN / (TN + FP); f1 = 2 * precision * recall / (precision + recall)",
+    "text": "Formulas: Binary classification metrics from confusion matrix (Section 5.3, Table 5.3.2)\n- Accuracy = (TP + TN) / (TP + TN + FP + FN)\n- Precision = TP / (TP + FP)\n- Recall (sensitivity) = TP / (TP + FN)\n- Specificity = TN / (TN + FP)\n- F1 score = harmonic mean of precision and recall = 2 * precision * recall / (precision + recall)\nWhere TP = true positives, FP = false positives, FN = false negatives, TN = true negatives."
+  }
+]
