@@ -28,6 +28,20 @@ QUESTIONS_PATH = ROOT_DIR / "eval" / "questions.json"
 RESULTS_PATH = ROOT_DIR / "eval" / "eval_results.json"
 
 
+def _normalize_text(text: str) -> str:
+    """Normalize Unicode dashes and non-breaking spaces for fair keyword matching."""
+    for ch in ("\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2212"):
+        text = text.replace(ch, "-")
+    for ch in ("\u00a0", "\u202f", "\u2009"):
+        text = text.replace(ch, " ")
+    return text.lower()
+
+
+def _keyword_matches(norm_answer: str, spec: str) -> bool:
+    """Match a gold keyword spec (supports 'optA|optB' synonyms)."""
+    return any(_normalize_text(opt.strip()) in norm_answer for opt in spec.split("|"))
+
+
 def _source_matches(actual_sources: list[dict[str, Any]], gold_sources: list[dict[str, Any]]) -> bool:
     if not gold_sources:
         return len(actual_sources) == 0
@@ -103,7 +117,9 @@ def run_retrieval_eval(questions: list[dict[str, Any]], settings: Settings) -> d
     return _summarize("retrieval", records)
 
 
-def run_api_eval(questions: list[dict[str, Any]], settings: Settings) -> dict[str, Any]:
+def run_api_eval(
+    questions: list[dict[str, Any]], settings: Settings, delay: float = 1.5
+) -> dict[str, Any]:
     """Evaluate full end-to-end RagPipeline with live LLM."""
     retriever = HybridRetriever.from_disk(
         chunks_path=settings.chunks_path,
@@ -116,19 +132,24 @@ def run_api_eval(questions: list[dict[str, Any]], settings: Settings) -> dict[st
     pipeline = RagPipeline(settings=settings, retriever=retriever, llm_client=llm)
 
     records: list[dict[str, Any]] = []
-    for item in questions:
+    for idx, item in enumerate(questions):
+        if idx > 0 and delay > 0:
+            time.sleep(delay)
         t0 = time.perf_counter()
         resp = pipeline.answer(item["question"])
         latency_ms = round((time.perf_counter() - t0) * 1000, 1)
         act_sources = [s.model_dump() for s in resp.sources]
-        ans_lower = resp.answer.lower()
+        ans_norm = _normalize_text(resp.answer)
 
         if item["category"] == "not_in_book":
             passed = len(act_sources) == 0
+            note = f"sources_len={len(act_sources)}"
         else:
-            kw_ok = all(kw.lower() in ans_lower for kw in item["gold_keywords"])
+            missing_kws = [kw for kw in item["gold_keywords"] if not _keyword_matches(ans_norm, kw)]
+            kw_ok = len(missing_kws) == 0
             src_ok = _source_matches(act_sources, item["gold_sources"])
             passed = kw_ok and src_ok
+            note = f"kw_ok={kw_ok} missing={missing_kws}, src_ok={src_ok}, actual_sources={act_sources}"
 
         records.append(
             {
@@ -137,6 +158,7 @@ def run_api_eval(questions: list[dict[str, Any]], settings: Settings) -> dict[st
                 "question": item["question"],
                 "passed": passed,
                 "latency_ms": latency_ms,
+                "note": note,
                 "answer": resp.answer,
                 "sources": act_sources,
             }
@@ -171,12 +193,13 @@ def _summarize(mode: str, records: list[dict[str, Any]]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run evaluation suite.")
     parser.add_argument("--mode", choices=["retrieval", "api"], default="retrieval")
+    parser.add_argument("--delay", type=float, default=1.5, help="Delay in seconds between API eval queries.")
     args = parser.parse_args()
 
     settings = Settings.from_env()
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     summary = (
-        run_api_eval(questions, settings)
+        run_api_eval(questions, settings, delay=args.delay)
         if args.mode == "api"
         else run_retrieval_eval(questions, settings)
     )

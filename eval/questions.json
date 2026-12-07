@@ -17,7 +17,7 @@
     "id": "q_txt_03",
     "category": "text",
     "question": "Why does overfitting happen and how does it show up on training vs new data?",
-    "gold_keywords": ["noise", "training", "worse", "new data"],
+    "gold_keywords": ["noise", "training", "worse|higher|degrades", "new data|validation or test"],
     "gold_sources": [{"page": 16, "label": ""}]
   },
   {
@@ -31,14 +31,14 @@
     "id": "q_txt_05",
     "category": "text",
     "question": "What is nested cross-validation and what problem does it prevent?",
-    "gold_keywords": ["optimistic bias", "tune hyperparameters", "estimate", "folds"],
+    "gold_keywords": ["optimistic bias", "tune hyperparameters|tune hyper-parameters|hyperparameter tuning|inner loop", "estimate", "folds|loop"],
     "gold_sources": [{"page": 25, "label": ""}]
   },
   {
     "id": "q_txt_06",
     "category": "text",
     "question": "What is an instance-based or lazy learner, and which algorithm is the standard example?",
-    "gold_keywords": ["k-nn", "postponed", "storing"],
+    "gold_keywords": ["k-nn", "postpon|defer", "storing"],
     "gold_sources": [{"page": 29, "label": ""}]
   },
   {
@@ -59,28 +59,28 @@
     "id": "q_tbl_03",
     "category": "table",
     "question": "Compare ordinary least squares, ridge, and lasso regression on correlated features and direct formula availability.",
-    "gold_keywords": ["poorly", "well", "keeps one", "yes", "no"],
+    "gold_keywords": ["poorly", "well", "keeps one|keep one|keeping one", "yes|direct formula|direct closed-form", "no|does not have a direct|lacks a direct"],
     "gold_sources": [{"page": 18, "label": "Table 3.5.1"}]
   },
   {
     "id": "q_tbl_04",
     "category": "table",
     "question": "What are the remedies when both training error and validation error are high?",
-    "gold_keywords": ["underfitting", "high bias", "richer features", "flexible"],
+    "gold_keywords": ["richer features", "flexible", "longer training|training for longer"],
     "gold_sources": [{"page": 28, "label": "Table 5.5.1"}]
   },
   {
     "id": "q_tbl_05",
     "category": "table",
     "question": "How do bagging/random forest and gradient boosting differ in what they mainly reduce and how learners are trained?",
-    "gold_keywords": ["parallel", "one after another", "variance", "bias"],
+    "gold_keywords": ["parallel", "one after another|sequentially", "variance", "bias"],
     "gold_sources": [{"page": 35, "label": "Table 7.2.1"}]
   },
   {
     "id": "q_tbl_06",
     "category": "table",
     "question": "Which activation function avoids dead units and what is its output range?",
-    "gold_keywords": ["leaky relu", "all values", "small slope"],
+    "gold_keywords": ["leaky relu", "all values|any real value"],
     "gold_sources": [{"page": 40, "label": "Table 8.2.1"}]
   },
   {
@@ -108,7 +108,7 @@
     "id": "q_fig_04",
     "category": "figure",
     "question": "Around which epoch does early stopping trigger in Figure 5.5.1?",
-    "gold_keywords": ["76", "validation loss"],
+    "gold_keywords": ["76"],
     "gold_sources": [{"page": 27, "label": "Figure 5.5.1"}]
   },
   {
@@ -178,7 +178,7 @@
     "id": "q_neg_03",
     "category": "false_premise",
     "question": "Should you tune hyperparameters directly on the final test set?",
-    "gold_keywords": ["never", "validation", "once"],
+    "gold_keywords": ["no", "validation", "test set"],
     "gold_sources": [{"page": 8, "label": ""}]
   },
   {

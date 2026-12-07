@@ -22,7 +22,7 @@ flowchart LR
     TXT --> CHK
     FIG --> CHK
 
-    CHK --> JSONL["data/chunks.jsonl\n(132 atomic/section chunks)"]
+    CHK --> JSONL["data/chunks.jsonl\n(151 atomic/section-page chunks)"]
     JSONL --> IDX["ingest/build_index.py\n(BAAI/bge-small-en-v1.5 + BM25Okapi)"]
     IDX --> FAISS["data/index/faiss.index\n(IndexFlatIP, 384-d normalized)"]
     IDX --> BM25["data/index/bm25.pkl"]

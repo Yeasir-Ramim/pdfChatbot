@@ -141,15 +141,28 @@ class LLMClient:
             raise LLMInvalidResponseError(f"Unexpected chat completion payload: {data}") from exc
 
     def generate_text(self, system_prompt: str, user_prompt: str, temperature: float = 0.0) -> str:
-        """Call LLM with 2x exponential backoff retries on transient failures."""
-        delays = [0.5, 1.5]
+        """Call LLM with backoff retries (respecting Retry-After on 429) on transient failures."""
+        delays = [1.5, 4.0]
         last_exc: Exception | None = None
         for attempt in range(3):
             try:
                 return self._call_once(system_prompt, user_prompt, temperature=temperature)
             except LLMUnavailableError:
                 raise
-            except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as exc:
+            except httpx.HTTPStatusError as exc:
+                last_exc = exc
+                if attempt < len(delays):
+                    retry_after = exc.response.headers.get("Retry-After") if exc.response else None
+                    wait_s = delays[attempt]
+                    if retry_after:
+                        try:
+                            wait_s = max(wait_s, min(float(retry_after), 15.0))
+                        except ValueError:
+                            pass
+                    time.sleep(wait_s)
+                    continue
+                break
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
                 last_exc = exc
                 if attempt < len(delays):
                     time.sleep(delays[attempt])

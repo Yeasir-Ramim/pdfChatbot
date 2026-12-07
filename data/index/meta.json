@@ -1,5 +1,5 @@
 {
   "embedding_model": "BAAI/bge-small-en-v1.5",
-  "num_chunks": 132,
+  "num_chunks": 151,
   "dimension": 384
 }

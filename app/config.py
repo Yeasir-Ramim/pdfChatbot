@@ -13,7 +13,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 DEFAULT_MODELS: dict[str, str] = {
     "gemini": "gemini-2.0-flash",
-    "groq": "llama-3.3-70b-versatile",
+    "groq": "openai/gpt-oss-120b",
     "openai": "gpt-4o-mini",
 }
 
@@ -42,11 +42,16 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
-        provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower() or "gemini"
-        model = os.getenv("LLM_MODEL", "").strip() or DEFAULT_MODELS.get(provider, "gemini-2.0-flash")
+        provider = os.getenv("LLM_PROVIDER", "groq").strip().lower() or "groq"
+        model = os.getenv("LLM_MODEL", "").strip() or DEFAULT_MODELS.get(provider, "openai/gpt-oss-120b")
+        api_key = os.getenv("LLM_API_KEY", "").strip()
+        if not api_key:
+            fallback_var = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}.get(provider, "")
+            if fallback_var:
+                api_key = os.getenv(fallback_var, "").strip()
         return cls(
             llm_provider=provider,
-            llm_api_key=os.getenv("LLM_API_KEY", "").strip(),
+            llm_api_key=api_key,
             llm_model=model,
             llm_base_url=os.getenv("LLM_BASE_URL", "").strip(),
             embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5").strip(),

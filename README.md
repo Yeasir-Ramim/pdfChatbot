@@ -8,7 +8,7 @@ A FastAPI RAG chatbot that answers questions strictly from `Machine_Learning_Ess
 
 ### 1. Prerequisites
 - Python 3.11+ (tested on Python 3.13.1)
-- An API key for **Gemini** (`gemini-2.0-flash`), **Groq** (`llama-3.3-70b-versatile`), or any OpenAI-compatible endpoint (e.g. Ollama).
+- An API key for **Groq** (default; confirmed active free-tier model `openai/gpt-oss-120b`), **Gemini** (`gemini-2.0-flash`), or any OpenAI-compatible endpoint (e.g. Ollama).
   - Pre-generated `data/figure_descriptions.json`, `data/chunks.jsonl`, and `data/index/` are committed, so **no vision model or ingestion run is needed to run the server**.
 
 ### 2. Install & Configure
@@ -26,11 +26,11 @@ cp .env.example .env
 
 Edit `.env` and set your LLM credentials:
 ```env
-LLM_PROVIDER=gemini
+LLM_PROVIDER=groq
 LLM_API_KEY=your_actual_api_key
-LLM_MODEL=gemini-2.0-flash
+LLM_MODEL=openai/gpt-oss-120b
 ```
-*(Or set `LLM_PROVIDER=groq` and `LLM_MODEL=llama-3.3-70b-versatile`, or `LLM_BASE_URL=http://localhost:11434/v1` for local Ollama.)*
+*(Or set `LLM_PROVIDER=gemini` and `LLM_MODEL=gemini-2.0-flash`, or `LLM_BASE_URL=http://localhost:11434/v1` for local Ollama.)*
 
 ### 3. Run the API Server
 ```bash
@@ -107,14 +107,14 @@ python -m ingest.build_index
 - The LLM selects the registered formula and extracts numeric parameters as JSON; Python validates parameter types/ranges, computes using `Decimal`/`math`, and formats the step-by-step working.
 
 ### 4. Chunking, Hybrid Search & Abstention
-- **Unit-first chunking (`ingest/chunker.py`)**: 132 chunks total (`15` tables, `18` figures, `7` formulas, `92` text/worked-example chunks). Tables, figures, formulas, and all 10 worked examples are atomic (never split). Prose blocks are merged within a section up to 280 words (~350 tokens) with 1-paragraph overlap, never crossing section boundaries.
+- **Unit-first chunking (`ingest/chunker.py`)**: 151 chunks total (`15` tables, `18` figures, `7` formulas, `111` text/worked-example chunks). Tables, figures, formulas, and all 10 worked examples are atomic (never split). Prose blocks are merged within a single section and single PDF page up to 280 words (~350 tokens) with 1-paragraph overlap, never crossing section or page boundaries.
 - **Hybrid retrieval (`app/rag/retriever.py`)**: `BAAI/bge-small-en-v1.5` (`FAISS IndexFlatIP` normalized cosine) + `BM25Okapi` fused via Reciprocal Rank Fusion (RRF), plus explicit label force-matching (`Table X.Y.Z`, `Figure X.Y.Z`) and query-type hints.
 - **Two-gate abstention (`app/rag/abstain.py`)**: Gate #1 filters low-similarity off-topic queries (`SCORE_THRESHOLD=0.55`); Gate #2 instructs the LLM (`temperature=0`) to return `NOT_IN_BOOK` if context does not support an answer, returning `sources: []`.
 
 ---
 
 ## Known Limitations
-1. **Cross-page prose chunk citations**: When a section's prose chunk begins near the bottom of one PDF page and continues onto the next (e.g., Section `1.5` starting on p. 7 and continuing to `Data drift.` on p. 8), the chunk stores its starting page (`7`) rather than a page list (`[7, 8]`).
-2. **Gate #1 semantic threshold vs. CS/ML-adjacent out-of-book queries**: Queries using ML/CS terminology not covered in the book (e.g. Transformers or Dijkstra's algorithm) score `0.64–0.68` in `bge-small-en-v1.5` and pass Gate #1, relying on Gate #2 (the LLM context gate) to abstain.
-3. **Calculation parameter extraction requires an LLM key**: Deterministic loan-tree evaluation (`Figure 7.1.1`) and retrieval Gate #1 work without an API key, whereas standard grounded QA and calculation parameter extraction require `LLM_API_KEY`.
-4. **Live LLM eval not yet executed locally**: No `LLM_API_KEY` was present in the build environment, so end-to-end tests used a scripted mock LLM; `eval/run_eval.py --mode api` is ready to run as soon as `.env` is populated.
+1. **Free-tier Groq model availability & latency:** `llama-3.3-70b-versatile` returned `404 model_not_found` on the current Groq account, so the default Groq model was confirmed against `/v1/models` and set to `openai/gpt-oss-120b` (average live `/ask` latency `~8.5 s` across the 29-question benchmark due to reasoning tokens + rate-limit spacing).
+2. **Gate #1 semantic threshold vs. CS/ML-adjacent out-of-book queries:** Queries using ML/CS terminology not covered in the book (e.g. Transformers or Dijkstra's algorithm) score `0.64–0.69` in `bge-small-en-v1.5` and pass Gate #1, relying on Gate #2 (the LLM context gate) to abstain (`3/3` out-of-book abstained end-to-end).
+3. **Literal negative phrasing:** On `Does ridge regression set weights to exactly zero?`, `openai/gpt-oss-120b` answered `"No; according to Table 3.5.1, ridge regression does not set weights exactly to zero..."` accurately with the exact citation (`Table 3.5.1`, p. 18), but did not proactively volunteer `"only lasso does"`.
+4. **Calculation parameter extraction requires an LLM key:** Deterministic loan-tree evaluation (`Figure 7.1.1`) and retrieval Gate #1 work without an API key, whereas standard grounded QA and calculation parameter extraction require `LLM_API_KEY`.

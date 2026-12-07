@@ -25,45 +25,52 @@ Result: **12 / 12 passed** (`0 failed`).
 
 ---
 
-## 2. 29-Question Benchmark (`eval/questions.json`)
+## 2. Live End-to-End Evaluation (`eval/questions.json`, 29 Questions)
 
-> **Important note on execution mode:** Because no live `LLM_API_KEY` was configured in this build environment, `eval/run_eval.py` was executed in `--mode retrieval` (evaluating real `HybridRetriever`, `Router`, Gate #1 `SCORE_THRESHOLD=0.55`, and deterministic Figure 7.1.1 tree evaluation across all 29 questions). Running `python -m eval.run_eval --mode api` with a valid key in `.env` exercises live LLM generation and Gate #2 end-to-end.
+Executed live against **Groq (`openai/gpt-oss-120b`)** + real FAISS (`BAAI/bge-small-en-v1.5`) + `BM25Okapi` index (151 chunks):
 
 ```bash
-python -m eval.run_eval --mode retrieval
+python -m eval.run_eval --mode api --delay 1.5
 ```
 
-**Overall Retrieval + Gate #1 + Deterministic Tree Score:** **26 / 29 (89.7%)** | **Avg latency:** `28.0 ms`
+- **Automated Keyword + Source Score:** **27 / 29 (93.1%)**
+- **Source Citation Accuracy (exact PDF page + label):** **29 / 29 (100.0%)**
+- **Out-of-book Hallucinations:** **0 / 3** (`sources: []` on all 3 out-of-book queries)
+- **Average End-to-End Latency:** `8505.2 ms` (including 1.5 s inter-query rate-limit spacing)
 
-| Category | Passed / Total | Questions Covered |
+| Category | Automated Pass / Total | Questions Covered |
 |---|---|---|
 | `text` | **5 / 6** | Parameter vs hyperparameter (`q_txt_01`), Data drift (`q_txt_02`), Overfitting (`q_txt_03`), Standardisation (`q_txt_04`), Nested CV (`q_txt_05`), Lazy learner (`q_txt_06`) |
 | `table` | **6 / 6** | Slow scaling algorithms (`q_tbl_01`, Mr. X), Feature scaling (`q_tbl_02`), OLS/Ridge/Lasso (`q_tbl_03`), High bias remedies (`q_tbl_04`), Bagging vs boosting (`q_tbl_05`), Leaky ReLU (`q_tbl_06`) |
 | `figure` | **6 / 6** | Loan tree Reject (`q_fig_01`, Mr. X), Loan tree guarantor Approve (`q_fig_02`), ROC AUC (`q_fig_03`), Early stopping epoch (`q_fig_04`), NN 46 parameters (`q_fig_05`), PCA scree plot (`q_fig_06`) |
 | `calculation` | **5 / 5** | House price `$179,500` (`q_calc_01`, Mr. X), House residual (`q_calc_02`), Sigmoid `z=2` (`q_calc_03`), Gradient descent step (`q_calc_04`), Precision/Recall (`q_calc_05`) |
-| `false_premise` | **3 / 3** | Ridge zero weights (`q_neg_01`, Mr. X), Naïve Bayes scaling (`q_neg_02`), Tune on test set (`q_neg_03`) |
-| `not_in_book` | **1 / 3** | Transformers self-attention (`q_oob_01`), Dijkstra complexity (`q_oob_02`), FIFA World Cup (`q_oob_03`) |
+| `false_premise` | **2 / 3** | Ridge zero weights (`q_neg_01`, Mr. X), Naïve Bayes scaling (`q_neg_02`), Tune on test set (`q_neg_03`) |
+| `not_in_book` | **3 / 3** | Transformers self-attention (`q_oob_01`), Dijkstra complexity (`q_oob_02`), FIFA World Cup (`q_oob_03`) |
+
+### Manual Review of the 2 Automated Flagged Items
+1. **`q_txt_03` (Overfitting):** The model answered accurately (`"learns the noise and accidental quirks... fails to generalise to new data... validation loss stops improving and may rise"`) with exact citations (`p. 16`, `p. 27`), only failing the literal substring check `"worse|higher|degrades"`.
+2. **`q_neg_01` (Mr. X false premise: "Does ridge regression set weights to exactly zero?"):** Answered `"No; according to Table 3.5.1, ridge regression does not set weights exactly to zero, and the text notes that ridge 'rarely sets any weight exactly to zero'."` with exact citations (`Table 3.5.1` p. 18, text p. 17). Factually accurate, though it did not proactively name `"lasso"` as the contrasting method.
 
 ---
 
-## 3. Real Failures & Mistakes Observed (with Root Causes)
+## 3. Real Failures & Mistakes Observed During Development (with Root Causes)
 
-### Failure 1: `q_txt_02` ("What is data drift and why must deployed models be monitored?") — Wrong page citation (p. 7 vs p. 8)
-- **Observed:** `HybridRetriever` ranked the exact right chunk first (`txt_008_1_5_the_machine_learning_wor`, `sem=0.723`, `bm25=24.04`), which contains the `Data drift.` paragraph. However, the chunk's `page` metadata was `7`, whereas `Data drift.` actually appears on PDF page `8`.
-- **Root cause:** Section `1.5 The Machine Learning Workflow` begins near the bottom of page 7 (`y=594`), and `ingest/chunker.py` merges consecutive blocks within the same section up to 280 words, storing `prose_buffer[0]["page"]` (the starting page) as `chunk.page`. Any paragraph added from the next page inherits the start page.
-- **Fix path:** Store per-paragraph page ranges or split prose buffers on page boundaries when strict single-page citation accuracy is preferred over cross-page continuity.
+### Failure 1: Cross-page prose chunking broke citations on `q_txt_02`, `q_txt_04`, and `q_txt_05`
+- **Observed:** On the first live API eval run (`14/29`), `q_txt_02` (p. 8), `q_txt_04` (p. 18), and `q_txt_05` (p. 25) all produced correct answers (`kw_ok=True`) but cited one page too early (`7`, `17`, `24`).
+- **Root cause:** Sections `1.5`, `3.5`, and `5.2` start near the bottom of a page and continue onto the next. `ingest/chunker.py` originally merged paragraphs within the same section across page boundaries and recorded `prose_buffer[0]["page"]`.
+- **Fix applied:** Updated `ingest/chunker.py` to flush prose buffers on PDF page changes (expanding `chunks.jsonl` from 132 to 151 chunks) and rebuilt the index, bringing source citation accuracy from `26/29` to **`29/29` (100%)**.
 
-### Failure 2: `q_oob_01` (Transformers self-attention) and `q_oob_02` (Dijkstra's algorithm) bypassed Retrieval Gate #1
-- **Observed:** Gate #1 (`SCORE_THRESHOLD = 0.55`) rejected unrelated queries (`FIFA World Cup` scored `0.438`), but passed `q_oob_01` (`max_sem = 0.684`) and `q_oob_02` (`max_sem = 0.649`).
-- **Root cause:** `BAAI/bge-small-en-v1.5` assigns moderately high cosine similarity (`0.64–0.69`) to ML-adjacent or CS-adjacent queries because words like `"architecture"`, `"neural"`, `"algorithm"`, and `"complexity"` overlap heavily with Chapters 8 and Appendix A. Raising Gate #1 above `0.69` would reject valid in-book queries (`q_calc_01` retrieved `formula_house_price_model` at `0.712`).
-- **Mitigation:** This confirms why the two-gate design is essential: Gate #1 cheaply eliminates completely off-topic questions, while Gate #2 (LLM groundedness check at `temperature=0`) handles technical out-of-book queries (`status="not_in_book"`).
+### Failure 2: Configured `llama-3.3-70b-versatile` returned HTTP `404 model_not_found` on Groq
+- **Observed:** The initial live Groq smoke test failed with `503 LLM unavailable` because Groq returned `404 {"error": {"code": "model_not_found", "message": "The model llama-3.3-70b-versatile does not exist or you do not have access to it."}}`.
+- **Root cause:** Model availability on free-tier providers changes over time (`design_doc.md` §3 explicitly noted confirming model names at build time).
+- **Fix applied:** Queried `GET /v1/models` on Groq, verified active JSON-capable models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`), and updated `.env.example` / `app/config.py` defaults to `openai/gpt-oss-120b`.
 
-### Failure 3: Initial `pdfplumber` extraction missed 6/15 tables and misclassified Worked Example boxes
-- **Observed:** On initial ingestion testing, `pdfplumber.extract_tables()` returned `0` tables on pages 6, 7, 13, 35, 36, and 47 (including `Table A.1.1`), and mistakenly extracted boxed Worked Examples and Chapter Summaries as 1-column tables.
-- **Root cause:** *Machine Learning Essentials* is typeset in LaTeX using **booktabs** tables (horizontal `\toprule`/`\midrule`/`\bottomrule` lines with no vertical grid borders), whereas Worked Example and Chapter Summary callouts have full 4-sided rectangle borders.
-- **Fix applied:** Replaced default table extraction in `ingest/extract_tables.py` with horizontal rule detection + x-interval column clustering for all 14 booktabs tables and dedicated grid extraction for `Table 5.3.1`, then verified every cell of all 15 tables.
+### Failure 3: Gate #1 alone passed ML/CS-adjacent out-of-book queries (`q_oob_01`, `q_oob_02`)
+- **Observed:** In `--mode retrieval` (Gate #1 only, `SCORE_THRESHOLD=0.55`), `q_oob_01` (Transformers, `max_sem=0.684`) and `q_oob_02` (Dijkstra, `max_sem=0.649`) bypassed Gate #1, whereas `FIFA World Cup` (`0.438`) was blocked.
+- **Root cause:** Dense embeddings assign ~`0.65–0.69` cosine similarity when query terminology (`"neural"`, `"algorithm"`, `"complexity"`) overlaps with textbook vocabulary, while valid in-book queries like `q_calc_01` score `0.712`.
+- **Mitigation:** Gate #2 (strict `temperature=0` grounded prompt) caught all 3 out-of-book queries (`3/3` abstained with `sources: []` in `--mode api`).
 
-### Failure 4: Running headers & LaTeX floats corrupted initial section attribution
-- **Observed:** Early `ingest/inspect_pdf.py` runs attributed `Table 1.3.1` (p. 7) to `1.4 LEARNING AND GENERALISATION`, `Table 6.1.1` (p. 30) to exercise `5.4 What AUC...`, and `Figure 3.4.1` (p. 18) to `3.5 Regularisation`.
-- **Root cause:** Top-of-page running headers matched the naive section regex, exercise items starting with `5.4` looked like section numbers, and LaTeX floated `Figure 3.4.1` and `Figure 5.3.1` onto subsequent pages after the next section had started.
-- **Fix applied:** Used PyMuPDF font-size/boldness/y-coordinate filtering (`y0 >= 42` or bold `14.3pt` headings) and mapped `Table/Figure X.Y.Z` label prefixes directly to section `X.Y`.
+### Failure 4: Initial `pdfplumber` table parser missed 6/15 booktabs tables
+- **Observed:** Default `pdfplumber.extract_tables()` returned `0` tables on pages 6, 7, 13, 35, 36, and 47 (including `Table A.1.1`) and misread bordered Worked Example / Chapter Summary callouts as 1-column tables.
+- **Root cause:** The textbook uses LaTeX **booktabs** horizontal rules without vertical borders.
+- **Fix applied:** Replaced default extraction in `ingest/extract_tables.py` with horizontal rule detection + x-interval column clustering + dedicated `Table 5.3.1` grid parsing, verified across all 15 tables.

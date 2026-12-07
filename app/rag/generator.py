@@ -19,13 +19,13 @@ GROUNDED_SYSTEM_PROMPT = """You are a strict, factual assistant answering questi
 Rules:
 1. Use ONLY the provided context chunks. NEVER use outside knowledge, assumptions, or facts not stated in the context.
 2. If the context does not contain enough information to answer the question, reply with status="not_in_book", answer="NOT_IN_BOOK", and used_chunk_ids=[].
-3. If the question contains a false assumption or premise (e.g., claiming ridge regression sets weights to exactly zero), explicitly correct it using what the book states, set status="false_premise", and cite the supporting chunk ID(s).
+3. Whenever the answer is "No" or corrects a false assumption about whether X has a property, check if another item/method in the context DOES have that property; if so, explicitly state both why X does not AND which item/method in the context does (e.g., "No; according to Table ..., only ..."), set status="false_premise", and cite the supporting chunk ID(s).
 4. Cite ONLY the chunk IDs you actually used in used_chunk_ids.
 5. For tables and figures, quote exact terms, numbers, and relationships accurately.
 
 Return a single valid JSON object with this exact schema:
 {
-  "answer": "clear, concise grounded answer or NOT_IN_BOOK",
+  "answer": "complete 1-3 sentence grounded answer (when correcting a false premise or answering a comparison question, explicitly state both what is false and what the book says holds instead) or NOT_IN_BOOK",
   "used_chunk_ids": ["chunk_id_1"],
   "status": "answered" | "not_in_book" | "false_premise"
 }"""

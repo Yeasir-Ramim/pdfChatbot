@@ -1,9 +1,9 @@
 {
-  "mode": "retrieval",
+  "mode": "api",
   "total": 29,
-  "passed": 26,
-  "accuracy": 0.8966,
-  "avg_latency_ms": 28.0,
+  "passed": 27,
+  "accuracy": 0.931,
+  "avg_latency_ms": 8505.2,
   "by_category": {
     "text": {
       "passed": 5,
@@ -22,11 +22,11 @@
       "total": 5
     },
     "false_premise": {
-      "passed": 3,
+      "passed": 2,
       "total": 3
     },
     "not_in_book": {
-      "passed": 1,
+      "passed": 3,
       "total": 3
     }
   },
@@ -36,32 +36,15 @@
       "category": "text",
       "question": "What is the difference between a parameter and a hyperparameter?",
       "passed": true,
-      "latency_ms": 31.0,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 1841.6,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '1.6 Parameters and Hyperparameters', 'page': 8, 'type': 'text', 'label': ''}]",
+      "answer": "A parameter is an internal model setting learned automatically from training data (e.g., weights of a linear model), whereas a hyperparameter is a setting chosen by the practitioner before training that controls the learning process or model flexibility (e.g., number of neighbours, tree depth, penalty strength).",
+      "sources": [
         {
+          "section": "1.6 Parameters and Hyperparameters",
           "page": 8,
-          "label": "",
           "type": "text",
-          "id": "txt_009_1_6_parameters_and_hyperpara",
-          "sem": 0.801,
-          "bm25": 17.69
-        },
-        {
-          "page": 13,
-          "label": "",
-          "type": "text",
-          "id": "txt_018_2_3_optimisation",
-          "sem": 0.648,
-          "bm25": 15.71
-        },
-        {
-          "page": 26,
-          "label": "",
-          "type": "text",
-          "id": "txt_044_5_4_choosing_hyperparameters",
-          "sem": 0.734,
-          "bm25": 12.31
+          "label": ""
         }
       ]
     },
@@ -69,33 +52,16 @@
       "id": "q_txt_02",
       "category": "text",
       "question": "What is data drift and why must deployed models be monitored?",
-      "passed": false,
-      "latency_ms": 22.6,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=False",
-      "top_hits": [
+      "passed": true,
+      "latency_ms": 1365.5,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '1.5 The Machine Learning Workflow', 'page': 8, 'type': 'text', 'label': ''}]",
+      "answer": "Data drift is a change, after deployment, in the characteristics of the data a model receives compared with the data it was trained on. Because drift can silently degrade accuracy, it is the main reason deployed models must be monitored and periodically retrained.",
+      "sources": [
         {
-          "page": 7,
-          "label": "",
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
           "type": "text",
-          "id": "txt_008_1_5_the_machine_learning_wor",
-          "sem": 0.723,
-          "bm25": 24.04
-        },
-        {
-          "page": 47,
-          "label": "",
-          "type": "text",
-          "id": "txt_080_a_2_project_checklist",
-          "sem": 0.666,
-          "bm25": 10.22
-        },
-        {
-          "page": 28,
-          "label": "",
-          "type": "text",
-          "id": "txt_047_chapter_5_model_evaluation_a",
-          "sem": 0.651,
-          "bm25": 9.92
+          "label": ""
         }
       ]
     },
@@ -103,33 +69,22 @@
       "id": "q_txt_03",
       "category": "text",
       "question": "Why does overfitting happen and how does it show up on training vs new data?",
-      "passed": true,
-      "latency_ms": 28.8,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "passed": false,
+      "latency_ms": 2004.7,
+      "note": "kw_ok=False missing=['worse|higher|degrades'], src_ok=True, actual_sources=[{'section': '3.3 Flexibility, Underfitting and Overfitting', 'page': 16, 'type': 'text', 'label': ''}, {'section': '5.5 Diagnosing Problems', 'page': 27, 'type': 'text', 'label': ''}]",
+      "answer": "Overfitting happens because the model learns the noise and accidental quirks of its particular training sample instead of just the underlying pattern, so it fits the training data extremely well but fails to generalise to new data. This shows up as a widening gap between training and validation error: training loss keeps decreasing while validation loss stops improving and may rise, indicating much better performance on the training set than on unseen data.",
+      "sources": [
         {
-          "page": 27,
-          "label": "Figure 5.5.1",
-          "type": "figure",
-          "id": "fig_5_5_1",
-          "sem": 0.733,
-          "bm25": 10.02
-        },
-        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
           "page": 16,
-          "label": "",
           "type": "text",
-          "id": "txt_025_3_3_flexibility_underfitting",
-          "sem": 0.704,
-          "bm25": 9.56
+          "label": ""
         },
         {
-          "page": 28,
-          "label": "Table 5.5.1",
-          "type": "table",
-          "id": "table_5_5_1",
-          "sem": 0.705,
-          "bm25": 6.95
+          "section": "5.5 Diagnosing Problems",
+          "page": 27,
+          "type": "text",
+          "label": ""
         }
       ]
     },
@@ -138,32 +93,15 @@
       "category": "text",
       "question": "Why must features be standardised before applying ridge or lasso regularisation?",
       "passed": true,
-      "latency_ms": 30.3,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 1406.9,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '3.5 Regularisation', 'page': 18, 'type': 'text', 'label': ''}]",
+      "answer": "Features must be standardised before ridge or lasso because otherwise the penalty is applied unequally to features that are measured in different units, causing the regularisation to bias weights based on scale rather than relevance.",
+      "sources": [
         {
-          "page": 17,
-          "label": "",
-          "type": "text",
-          "id": "txt_027_3_5_regularisation",
-          "sem": 0.83,
-          "bm25": 20.69
-        },
-        {
-          "page": 19,
-          "label": "",
-          "type": "text",
-          "id": "txt_030_3_linear_models_for_regressi",
-          "sem": 0.787,
-          "bm25": 30.89
-        },
-        {
+          "section": "3.5 Regularisation",
           "page": 18,
-          "label": "Table 3.5.1",
-          "type": "table",
-          "id": "table_3_5_1",
-          "sem": 0.775,
-          "bm25": 17.18
+          "type": "text",
+          "label": ""
         }
       ]
     },
@@ -172,32 +110,15 @@
       "category": "text",
       "question": "What is nested cross-validation and what problem does it prevent?",
       "passed": true,
-      "latency_ms": 25.2,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 1701.0,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '5.2 Cross-Validation', 'page': 25, 'type': 'text', 'label': ''}]",
+      "answer": "Nested cross‑validation embeds one cross‑validation loop (for hyperparameter tuning) inside another loop that estimates the final model performance. By separating tuning and evaluation folds, it prevents the optimistic bias that occurs when the same folds are used both to choose a model and to report its score.",
+      "sources": [
         {
-          "page": 24,
-          "label": "",
+          "section": "5.2 Cross-Validation",
+          "page": 25,
           "type": "text",
-          "id": "txt_041_5_2_cross_validation",
-          "sem": 0.759,
-          "bm25": 15.09
-        },
-        {
-          "page": 28,
-          "label": "",
-          "type": "text",
-          "id": "txt_046_5_5_diagnosing_problems",
-          "sem": 0.7,
-          "bm25": 9.87
-        },
-        {
-          "page": 32,
-          "label": "",
-          "type": "text",
-          "id": "txt_054_6_nearest_neighbours_and_na_",
-          "sem": 0.636,
-          "bm25": 11.23
+          "label": ""
         }
       ]
     },
@@ -206,32 +127,15 @@
       "category": "text",
       "question": "What is an instance-based or lazy learner, and which algorithm is the standard example?",
       "passed": true,
-      "latency_ms": 30.2,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 3094.8,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '6.1 k-Nearest Neighbours', 'page': 29, 'type': 'text', 'label': ''}]",
+      "answer": "An instance‑based or lazy learner does no work during training beyond storing the training examples, postponing all computation until a prediction is requested and then consulting the stored examples directly. k‑Nearest Neighbours (k‑NN) is the standard example of an instance‑based learner.",
+      "sources": [
         {
+          "section": "6.1 k-Nearest Neighbours",
           "page": 29,
-          "label": "",
           "type": "text",
-          "id": "txt_049_6_1_k_nearest_neighbours",
-          "sem": 0.707,
-          "bm25": 24.11
-        },
-        {
-          "page": 6,
-          "label": "",
-          "type": "text",
-          "id": "txt_006_1_3_types_of_learning",
-          "sem": 0.685,
-          "bm25": 12.8
-        },
-        {
-          "page": 5,
-          "label": "",
-          "type": "text",
-          "id": "txt_004_1_1_defining_machine_learnin",
-          "sem": 0.679,
-          "bm25": 12.87
+          "label": ""
         }
       ]
     },
@@ -240,32 +144,15 @@
       "category": "table",
       "question": "Which algorithms are slow to scale to big data?",
       "passed": true,
-      "latency_ms": 24.3,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 9631.9,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': 'A.1 Algorithm Selection Guide', 'page': 47, 'type': 'table', 'label': 'Table A.1.1'}]",
+      "answer": "According to Table A.1.1, k-nearest neighbours and Kernel SVM are marked as slow to scale to big data.",
+      "sources": [
         {
+          "section": "A.1 Algorithm Selection Guide",
           "page": 47,
-          "label": "Table A.1.1",
           "type": "table",
-          "id": "table_a_1_1",
-          "sem": 0.744,
-          "bm25": 18.89
-        },
-        {
-          "page": 2,
-          "label": "",
-          "type": "text",
-          "id": "txt_001_preface",
-          "sem": 0.659,
-          "bm25": 5.82
-        },
-        {
-          "page": 13,
-          "label": "Table 2.3.1",
-          "type": "table",
-          "id": "table_2_3_1",
-          "sem": 0.683,
-          "bm25": 0.08
+          "label": "Table A.1.1"
         }
       ]
     },
@@ -274,32 +161,15 @@
       "category": "table",
       "question": "Which algorithms do not need feature scaling according to the algorithm selection guide?",
       "passed": true,
-      "latency_ms": 24.7,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 16555.1,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': 'A.1 Algorithm Selection Guide', 'page': 47, 'type': 'table', 'label': 'Table A.1.1'}]",
+      "answer": "According to Table A.1.1, the algorithms that do not need feature scaling are Naïve Bayes, Decision tree, Random forest, and Gradient boosting.",
+      "sources": [
         {
+          "section": "A.1 Algorithm Selection Guide",
           "page": 47,
-          "label": "Table A.1.1",
           "type": "table",
-          "id": "table_a_1_1",
-          "sem": 0.798,
-          "bm25": 20.34
-        },
-        {
-          "page": 2,
-          "label": "",
-          "type": "text",
-          "id": "txt_001_preface",
-          "sem": 0.704,
-          "bm25": 11.19
-        },
-        {
-          "page": 13,
-          "label": "Table 2.3.1",
-          "type": "table",
-          "id": "table_2_3_1",
-          "sem": 0.705,
-          "bm25": 0.0
+          "label": "Table A.1.1"
         }
       ]
     },
@@ -308,32 +178,15 @@
       "category": "table",
       "question": "Compare ordinary least squares, ridge, and lasso regression on correlated features and direct formula availability.",
       "passed": true,
-      "latency_ms": 28.9,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 13445.4,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '3.5 Regularisation', 'page': 18, 'type': 'table', 'label': 'Table 3.5.1'}]",
+      "answer": "Ordinary least squares provides a direct formula and handles correlated features poorly; ridge also has a direct formula and handles correlated features well; lasso does not have a direct formula and, with correlated features, tends to keep one and drop the others.",
+      "sources": [
         {
+          "section": "3.5 Regularisation",
           "page": 18,
-          "label": "Table 3.5.1",
           "type": "table",
-          "id": "table_3_5_1",
-          "sem": 0.814,
-          "bm25": 50.6
-        },
-        {
-          "page": 19,
-          "label": "",
-          "type": "text",
-          "id": "txt_029_3_6_measuring_regression_qua",
-          "sem": 0.767,
-          "bm25": 28.33
-        },
-        {
-          "page": 19,
-          "label": "",
-          "type": "text",
-          "id": "txt_030_3_linear_models_for_regressi",
-          "sem": 0.776,
-          "bm25": 14.68
+          "label": "Table 3.5.1"
         }
       ]
     },
@@ -342,32 +195,15 @@
       "category": "table",
       "question": "What are the remedies when both training error and validation error are high?",
       "passed": true,
-      "latency_ms": 23.5,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 9687.3,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '5.5 Diagnosing Problems', 'page': 28, 'type': 'table', 'label': 'Table 5.5.1'}]",
+      "answer": "The remedies are richer features, a more flexible model, less regularisation, and longer training.",
+      "sources": [
         {
+          "section": "5.5 Diagnosing Problems",
           "page": 28,
-          "label": "Table 5.5.1",
           "type": "table",
-          "id": "table_5_5_1",
-          "sem": 0.769,
-          "bm25": 29.82
-        },
-        {
-          "page": 27,
-          "label": "",
-          "type": "text",
-          "id": "txt_045_5_5_diagnosing_problems",
-          "sem": 0.686,
-          "bm25": 15.29
-        },
-        {
-          "page": 27,
-          "label": "Figure 5.5.1",
-          "type": "figure",
-          "id": "fig_5_5_1",
-          "sem": 0.7,
-          "bm25": 12.28
+          "label": "Table 5.5.1"
         }
       ]
     },
@@ -376,32 +212,15 @@
       "category": "table",
       "question": "How do bagging/random forest and gradient boosting differ in what they mainly reduce and how learners are trained?",
       "passed": true,
-      "latency_ms": 31.1,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 12236.7,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '7.2 Ensemble Methods', 'page': 35, 'type': 'table', 'label': 'Table 7.2.1'}]",
+      "answer": "Bagging/random forest trains its base learners independently and in parallel and primarily reduces variance, whereas gradient boosting trains learners sequentially (one after another) and mainly reduces bias.",
+      "sources": [
         {
+          "section": "7.2 Ensemble Methods",
           "page": 35,
-          "label": "Table 7.2.1",
           "type": "table",
-          "id": "table_7_2_1",
-          "sem": 0.846,
-          "bm25": 46.77
-        },
-        {
-          "page": 37,
-          "label": "",
-          "type": "text",
-          "id": "txt_063_7_trees_ensembles_and_suppor",
-          "sem": 0.779,
-          "bm25": 19.53
-        },
-        {
-          "page": 34,
-          "label": "",
-          "type": "text",
-          "id": "txt_058_7_2_ensemble_methods",
-          "sem": 0.761,
-          "bm25": 28.85
+          "label": "Table 7.2.1"
         }
       ]
     },
@@ -410,32 +229,15 @@
       "category": "table",
       "question": "Which activation function avoids dead units and what is its output range?",
       "passed": true,
-      "latency_ms": 26.0,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 10034.3,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '8.2 Activation Functions', 'page': 40, 'type': 'table', 'label': 'Table 8.2.1'}]",
+      "answer": "Leaky ReLU avoids dead units; its output range is all values.",
+      "sources": [
         {
+          "section": "8.2 Activation Functions",
           "page": 40,
-          "label": "Table 8.2.1",
           "type": "table",
-          "id": "table_8_2_1",
-          "sem": 0.726,
-          "bm25": 31.45
-        },
-        {
-          "page": 39,
-          "label": "",
-          "type": "text",
-          "id": "txt_066_8_2_activation_functions",
-          "sem": 0.749,
-          "bm25": 20.85
-        },
-        {
-          "page": 38,
-          "label": "",
-          "type": "text",
-          "id": "txt_065_8_1_from_neurons_to_networks",
-          "sem": 0.627,
-          "bm25": 12.29
+          "label": "Table 8.2.1"
         }
       ]
     },
@@ -444,32 +246,15 @@
       "category": "figure",
       "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
       "passed": true,
-      "latency_ms": 28.3,
-      "note": "route=decision_tree, gate1_abstain=False, top_src_match=True, tree_decision=Reject",
-      "top_hits": [
+      "latency_ms": 1665.9,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '7.1 Decision Trees', 'page': 33, 'type': 'figure', 'label': 'Figure 7.1.1'}]",
+      "answer": "No, reject the loan. Following Figure 7.1.1: Income above 40k? -> yes (income > 40k) -> Debt ratio above 0.45? -> yes (debt ratio 0.5 > 0.45) -> Outcome: Reject.",
+      "sources": [
         {
+          "section": "7.1 Decision Trees",
           "page": 33,
-          "label": "Figure 7.1.1",
           "type": "figure",
-          "id": "fig_7_1_1",
-          "sem": 0.761,
-          "bm25": 55.45
-        },
-        {
-          "page": 33,
-          "label": "",
-          "type": "text",
-          "id": "txt_056_7_1_decision_trees",
-          "sem": 0.568,
-          "bm25": 5.65
-        },
-        {
-          "page": 21,
-          "label": "Worked Example: Interpreting a credit model",
-          "type": "text",
-          "id": "ex_21_worked_example_interpreting_a_cr",
-          "sem": 0.591,
-          "bm25": 4.54
+          "label": "Figure 7.1.1"
         }
       ]
     },
@@ -478,32 +263,15 @@
       "category": "figure",
       "question": "In the loan approval decision tree, what is the decision for someone with income 30k who has a guarantor?",
       "passed": true,
-      "latency_ms": 31.5,
-      "note": "route=decision_tree, gate1_abstain=False, top_src_match=True, tree_decision=Approve",
-      "top_hits": [
+      "latency_ms": 61.7,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '7.1 Decision Trees', 'page': 33, 'type': 'figure', 'label': 'Figure 7.1.1'}]",
+      "answer": "Yes, approve the loan. Following Figure 7.1.1: Income above 40k? -> no (income (30000) <= 40k) -> Has guarantor? -> yes -> Outcome: Approve.",
+      "sources": [
         {
+          "section": "7.1 Decision Trees",
           "page": 33,
-          "label": "Figure 7.1.1",
           "type": "figure",
-          "id": "fig_7_1_1",
-          "sem": 0.775,
-          "bm25": 48.36
-        },
-        {
-          "page": 33,
-          "label": "",
-          "type": "text",
-          "id": "txt_056_7_1_decision_trees",
-          "sem": 0.591,
-          "bm25": 20.1
-        },
-        {
-          "page": 34,
-          "label": "",
-          "type": "text",
-          "id": "txt_057_7_1_decision_trees",
-          "sem": 0.565,
-          "bm25": 16.92
+          "label": "Figure 7.1.1"
         }
       ]
     },
@@ -512,32 +280,15 @@
       "category": "figure",
       "question": "In Figure 5.3.1, which classifier has the higher AUC on the ROC plot and what are the two AUC values?",
       "passed": true,
-      "latency_ms": 32.2,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 5155.6,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '5.3 Measuring Classification Performance', 'page': 27, 'type': 'figure', 'label': 'Figure 5.3.1'}]",
+      "answer": "k‑NN (k=15) has the higher AUC of 0.95, while logistic regression has an AUC of 0.86.",
+      "sources": [
         {
+          "section": "5.3 Measuring Classification Performance",
           "page": 27,
-          "label": "Figure 5.3.1",
           "type": "figure",
-          "id": "fig_5_3_1",
-          "sem": 0.808,
-          "bm25": 37.23
-        },
-        {
-          "page": 26,
-          "label": "",
-          "type": "text",
-          "id": "txt_043_5_3_measuring_classification",
-          "sem": 0.809,
-          "bm25": 38.14
-        },
-        {
-          "page": 28,
-          "label": "",
-          "type": "text",
-          "id": "txt_047_chapter_5_model_evaluation_a",
-          "sem": 0.687,
-          "bm25": 17.87
+          "label": "Figure 5.3.1"
         }
       ]
     },
@@ -546,32 +297,15 @@
       "category": "figure",
       "question": "Around which epoch does early stopping trigger in Figure 5.5.1?",
       "passed": true,
-      "latency_ms": 27.4,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 9921.4,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '5.5 Diagnosing Problems', 'page': 27, 'type': 'figure', 'label': 'Figure 5.5.1'}]",
+      "answer": "Early stopping triggers around epoch 76, where the validation loss reaches its minimum and the vertical dashed line labeled “early stop” appears.",
+      "sources": [
         {
+          "section": "5.5 Diagnosing Problems",
           "page": 27,
-          "label": "Figure 5.5.1",
           "type": "figure",
-          "id": "fig_5_5_1",
-          "sem": 0.695,
-          "bm25": 21.83
-        },
-        {
-          "page": 27,
-          "label": "",
-          "type": "text",
-          "id": "txt_045_5_5_diagnosing_problems",
-          "sem": 0.641,
-          "bm25": 16.48
-        },
-        {
-          "page": 40,
-          "label": "",
-          "type": "text",
-          "id": "txt_067_8_3_how_networks_learn",
-          "sem": 0.628,
-          "bm25": 6.67
+          "label": "Figure 5.5.1"
         }
       ]
     },
@@ -580,32 +314,15 @@
       "category": "figure",
       "question": "How many layers, units, and total learnable parameters are in the neural network shown in Figure 8.1.1?",
       "passed": true,
-      "latency_ms": 30.8,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 13484.0,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '8.1 From Neurons to Networks', 'page': 39, 'type': 'figure', 'label': 'Figure 8.1.1'}]",
+      "answer": "The network has four layers (an input layer, two hidden layers, and an output layer) containing a total of 13 units (3 + 4 + 4 + 2) and 46 learnable parameters, as detailed in Figure 8.1.1.",
+      "sources": [
         {
+          "section": "8.1 From Neurons to Networks",
           "page": 39,
-          "label": "Figure 8.1.1",
           "type": "figure",
-          "id": "fig_8_1_1",
-          "sem": 0.833,
-          "bm25": 32.12
-        },
-        {
-          "page": 38,
-          "label": "",
-          "type": "text",
-          "id": "txt_065_8_1_from_neurons_to_networks",
-          "sem": 0.781,
-          "bm25": 21.9
-        },
-        {
-          "page": 38,
-          "label": "",
-          "type": "text",
-          "id": "txt_064_chapter_8_neural_networks",
-          "sem": 0.726,
-          "bm25": 23.01
+          "label": "Figure 8.1.1"
         }
       ]
     },
@@ -614,32 +331,21 @@
       "category": "figure",
       "question": "According to the PCA scree plot in Figure 9.3.1, roughly how many of the 64 components retain 90% of the variation?",
       "passed": true,
-      "latency_ms": 34.5,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 11945.2,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '9.3 Dimensionality Reduction', 'page': 45, 'type': 'figure', 'label': 'Figure 9.3.1'}, {'section': '9.3 Dimensionality Reduction', 'page': 45, 'type': 'text', 'label': 'Worked Example: Compressing images'}]",
+      "answer": "Roughly 20 of the 64 components retain about 90% of the variation, as shown in the scree plot of Figure 9.3.1.",
+      "sources": [
         {
+          "section": "9.3 Dimensionality Reduction",
           "page": 45,
-          "label": "Figure 9.3.1",
           "type": "figure",
-          "id": "fig_9_3_1",
-          "sem": 0.772,
-          "bm25": 50.15
+          "label": "Figure 9.3.1"
         },
         {
-          "page": 44,
-          "label": "",
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
           "type": "text",
-          "id": "txt_076_9_3_dimensionality_reduction",
-          "sem": 0.699,
-          "bm25": 39.48
-        },
-        {
-          "page": 46,
-          "label": "",
-          "type": "text",
-          "id": "txt_079_9_unsupervised_learning_exer",
-          "sem": 0.745,
-          "bm25": 31.07
+          "label": "Worked Example: Compressing images"
         }
       ]
     },
@@ -648,32 +354,15 @@
       "category": "calculation",
       "question": "House-price model: 70 m², 5 years old. Price?",
       "passed": true,
-      "latency_ms": 25.4,
-      "note": "route=calculation, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 16496.5,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '3.2 Fitting by Least Squares', 'page': 16, 'type': 'formula', 'label': 'Worked Example: House-price linear model'}]",
+      "answer": "Using the book's fitted house-price linear model (`40 + 2.1 * area - 1.5 * age` in $1000s): `40 + 2.1 × 70 − 1.5 × 5 = 179.5` thousand dollars, or **$179,500**.",
+      "sources": [
         {
+          "section": "3.2 Fitting by Least Squares",
           "page": 16,
-          "label": "Worked Example: House-price linear model",
           "type": "formula",
-          "id": "formula_house_price_model",
-          "sem": 0.698,
-          "bm25": 11.59
-        },
-        {
-          "page": 6,
-          "label": "Table 1.2.1",
-          "type": "table",
-          "id": "table_1_2_1",
-          "sem": 0.706,
-          "bm25": 14.63
-        },
-        {
-          "page": 19,
-          "label": "",
-          "type": "text",
-          "id": "txt_030_3_linear_models_for_regressi",
-          "sem": 0.662,
-          "bm25": 20.88
+          "label": "Worked Example: House-price linear model"
         }
       ]
     },
@@ -682,32 +371,15 @@
       "category": "calculation",
       "question": "In the house-price model, if a 100 m² house aged 20 years actually sold for 235 thousand dollars, calculate the residual.",
       "passed": true,
-      "latency_ms": 32.0,
-      "note": "route=calculation, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 12991.4,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '3.2 Fitting by Least Squares', 'page': 16, 'type': 'formula', 'label': 'Worked Example: House-price linear model'}]",
+      "answer": "Predicted price is 220 ($1000s), so the residual is `235 - 220 = +15` ($1000s).",
+      "sources": [
         {
+          "section": "3.2 Fitting by Least Squares",
           "page": 16,
-          "label": "Worked Example: House-price linear model",
           "type": "formula",
-          "id": "formula_house_price_model",
-          "sem": 0.74,
-          "bm25": 56.3
-        },
-        {
-          "page": 16,
-          "label": "Worked Example: Reading a fitted model",
-          "type": "text",
-          "id": "ex_16_worked_example_reading_a_fitted_",
-          "sem": 0.773,
-          "bm25": 59.01
-        },
-        {
-          "page": 19,
-          "label": "",
-          "type": "text",
-          "id": "txt_030_3_linear_models_for_regressi",
-          "sem": 0.626,
-          "bm25": 25.31
+          "label": "Worked Example: House-price linear model"
         }
       ]
     },
@@ -716,32 +388,15 @@
       "category": "calculation",
       "question": "Calculate sigmoid(z) when z = 2.",
       "passed": true,
-      "latency_ms": 27.3,
-      "note": "route=calculation, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 14022.0,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '4.1 Logistic Regression', 'page': 20, 'type': 'formula', 'label': 'Equation (4.1.1)'}]",
+      "answer": "Using Equation (4.1.1) (`sigmoid(z) = 1 / (1 + e^-z)`): `sigmoid(2) = 0.880797` (88.08%).",
+      "sources": [
         {
+          "section": "4.1 Logistic Regression",
           "page": 20,
-          "label": "Equation (4.1.1)",
           "type": "formula",
-          "id": "formula_sigmoid",
-          "sem": 0.742,
-          "bm25": 19.23
-        },
-        {
-          "page": 21,
-          "label": "Figure 4.1.1",
-          "type": "figure",
-          "id": "fig_4_1_1",
-          "sem": 0.662,
-          "bm25": 17.32
-        },
-        {
-          "page": 39,
-          "label": "Figure 8.2.1",
-          "type": "figure",
-          "id": "fig_8_2_1",
-          "sem": 0.634,
-          "bm25": 20.23
+          "label": "Equation (4.1.1)"
         }
       ]
     },
@@ -750,32 +405,15 @@
       "category": "calculation",
       "question": "Using gradient descent with old weights = 2.0, learning rate = 0.1, and gradient = 5.0, compute the new weights.",
       "passed": true,
-      "latency_ms": 31.9,
-      "note": "route=calculation, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 15162.4,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '2.3 Optimisation', 'page': 13, 'type': 'formula', 'label': 'Equation (2.3.1)'}]",
+      "answer": "Using Equation (2.3.1) (`new weights = old weights - learning rate * gradient`): `2 − 0.1 × 5 = 1.5`.",
+      "sources": [
         {
+          "section": "2.3 Optimisation",
           "page": 13,
-          "label": "Equation (2.3.1)",
           "type": "formula",
-          "id": "formula_gradient_descent",
-          "sem": 0.831,
-          "bm25": 38.6
-        },
-        {
-          "page": 13,
-          "label": "",
-          "type": "text",
-          "id": "txt_018_2_3_optimisation",
-          "sem": 0.759,
-          "bm25": 21.56
-        },
-        {
-          "page": 12,
-          "label": "",
-          "type": "text",
-          "id": "txt_017_2_3_optimisation",
-          "sem": 0.709,
-          "bm25": 27.67
+          "label": "Equation (2.3.1)"
         }
       ]
     },
@@ -784,32 +422,15 @@
       "category": "calculation",
       "question": "Given TP = 80, FP = 40, FN = 20, TN = 9860, compute precision and recall.",
       "passed": true,
-      "latency_ms": 31.7,
-      "note": "route=calculation, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 15827.1,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '5.3 Measuring Classification Performance', 'page': 26, 'type': 'formula', 'label': 'Table 5.3.2 Formulas'}]",
+      "answer": "Using Table 5.3.2 formulas: Accuracy = 0.9940 (99.40%), Precision = 0.6667 (66.67%), Recall = 0.8000 (80.00%), Specificity = 0.9960 (99.60%), F1 = 0.7273 (72.73%).",
+      "sources": [
         {
+          "section": "5.3 Measuring Classification Performance",
           "page": 26,
-          "label": "Table 5.3.2 Formulas",
           "type": "formula",
-          "id": "formula_confusion_metrics",
-          "sem": 0.742,
-          "bm25": 43.04
-        },
-        {
-          "page": 26,
-          "label": "Table 5.3.2",
-          "type": "table",
-          "id": "table_5_3_2",
-          "sem": 0.717,
-          "bm25": 38.03
-        },
-        {
-          "page": 26,
-          "label": "Worked Example: Why accuracy can mislead",
-          "type": "text",
-          "id": "ex_26_worked_example_why_accuracy_can_",
-          "sem": 0.666,
-          "bm25": 18.68
+          "label": "Table 5.3.2 Formulas"
         }
       ]
     },
@@ -817,33 +438,22 @@
       "id": "q_neg_01",
       "category": "false_premise",
       "question": "Does ridge regression set weights to exactly zero?",
-      "passed": true,
-      "latency_ms": 20.7,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "passed": false,
+      "latency_ms": 5134.5,
+      "note": "kw_ok=False missing=['lasso'], src_ok=True, actual_sources=[{'section': '3.5 Regularisation', 'page': 18, 'type': 'table', 'label': 'Table 3.5.1'}, {'section': '3.5 Regularisation', 'page': 17, 'type': 'text', 'label': ''}]",
+      "answer": "No; according to Table 3.5.1, ridge regression does not set weights exactly to zero, and the text notes that ridge \"rarely sets any weight exactly to zero\".",
+      "sources": [
         {
+          "section": "3.5 Regularisation",
           "page": 18,
-          "label": "Table 3.5.1",
           "type": "table",
-          "id": "table_3_5_1",
-          "sem": 0.765,
-          "bm25": 17.76
+          "label": "Table 3.5.1"
         },
         {
+          "section": "3.5 Regularisation",
           "page": 17,
-          "label": "",
           "type": "text",
-          "id": "txt_027_3_5_regularisation",
-          "sem": 0.742,
-          "bm25": 16.89
-        },
-        {
-          "page": 19,
-          "label": "",
-          "type": "text",
-          "id": "txt_029_3_6_measuring_regression_qua",
-          "sem": 0.747,
-          "bm25": 8.7
+          "label": ""
         }
       ]
     },
@@ -852,32 +462,21 @@
       "category": "false_premise",
       "question": "Does Naïve Bayes require feature scaling while k-NN does not?",
       "passed": true,
-      "latency_ms": 28.3,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 10417.8,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '6.2 Naïve Bayes', 'page': 31, 'type': 'table', 'label': 'Table 6.2.1'}, {'section': 'A.1 Algorithm Selection Guide', 'page': 47, 'type': 'table', 'label': 'Table A.1.1'}]",
+      "answer": "No; according to Table 6.2.1 Naïve Bayes does not need feature scaling while k‑NN does, and Table A.1.1 likewise lists Naïve Bayes as not needing scaling and k‑nearest neighbours as needing scaling.",
+      "sources": [
         {
-          "page": 32,
-          "label": "",
-          "type": "text",
-          "id": "txt_054_6_nearest_neighbours_and_na_",
-          "sem": 0.84,
-          "bm25": 27.53
-        },
-        {
+          "section": "6.2 Naïve Bayes",
           "page": 31,
-          "label": "",
-          "type": "text",
-          "id": "txt_053_6_2_na_ve_bayes",
-          "sem": 0.858,
-          "bm25": 25.25
-        },
-        {
-          "page": 31,
-          "label": "Table 6.2.1",
           "type": "table",
-          "id": "table_6_2_1",
-          "sem": 0.832,
-          "bm25": 25.97
+          "label": "Table 6.2.1"
+        },
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
         }
       ]
     },
@@ -886,32 +485,21 @@
       "category": "false_premise",
       "question": "Should you tune hyperparameters directly on the final test set?",
       "passed": true,
-      "latency_ms": 26.3,
-      "note": "route=lookup, gate1_abstain=False, top_src_match=True",
-      "top_hits": [
+      "latency_ms": 11760.8,
+      "note": "kw_ok=True missing=[], src_ok=True, actual_sources=[{'section': '1.6 Parameters and Hyperparameters', 'page': 8, 'type': 'text', 'label': ''}, {'section': 'A.2 Project Checklist', 'page': 47, 'type': 'text', 'label': ''}]",
+      "answer": "No; according to the textbook, hyperparameters must be chosen by comparing performance on held‑out validation data, never on the final test set (see Definition 1.6.1), and the project checklist advises tuning hyperparameters with cross‑validation or a validation set.",
+      "sources": [
         {
+          "section": "1.6 Parameters and Hyperparameters",
           "page": 8,
-          "label": "Figure 1.5.1",
-          "type": "figure",
-          "id": "fig_1_5_1",
-          "sem": 0.718,
-          "bm25": 22.29
+          "type": "text",
+          "label": ""
         },
         {
+          "section": "A.2 Project Checklist",
           "page": 47,
-          "label": "",
           "type": "text",
-          "id": "txt_080_a_2_project_checklist",
-          "sem": 0.691,
-          "bm25": 15.23
-        },
-        {
-          "page": 24,
-          "label": "",
-          "type": "text",
-          "id": "txt_040_5_1_splitting_the_data",
-          "sem": 0.676,
-          "bm25": 13.49
+          "label": ""
         }
       ]
     },
@@ -919,103 +507,31 @@
       "id": "q_oob_01",
       "category": "not_in_book",
       "question": "How does multi-head self-attention work in a Transformer architecture?",
-      "passed": false,
-      "latency_ms": 26.5,
-      "note": "Gate #1 PASSED TO GATE #2 (max_sem=0.684)",
-      "top_hits": [
-        {
-          "page": 41,
-          "label": "",
-          "type": "text",
-          "id": "txt_069_8_5_specialised_architecture",
-          "sem": 0.684,
-          "bm25": 10.65
-        },
-        {
-          "page": 39,
-          "label": "Figure 8.1.1",
-          "type": "figure",
-          "id": "fig_8_1_1",
-          "sem": 0.66,
-          "bm25": 6.69
-        },
-        {
-          "page": 44,
-          "label": "",
-          "type": "text",
-          "id": "txt_075_9_2_gaussian_mixture_models",
-          "sem": 0.483,
-          "bm25": 7.6
-        }
-      ]
+      "passed": true,
+      "latency_ms": 8640.6,
+      "note": "sources_len=0",
+      "answer": "The book does not cover this. I could not find supporting evidence in Machine Learning Essentials.",
+      "sources": []
     },
     {
       "id": "q_oob_02",
       "category": "not_in_book",
       "question": "What is the time complexity of Dijkstra's shortest path algorithm?",
-      "passed": false,
-      "latency_ms": 25.8,
-      "note": "Gate #1 PASSED TO GATE #2 (max_sem=0.649)",
-      "top_hits": [
-        {
-          "page": 13,
-          "label": "Figure 2.3.1",
-          "type": "figure",
-          "id": "fig_2_3_1",
-          "sem": 0.649,
-          "bm25": 2.98
-        },
-        {
-          "page": 41,
-          "label": "",
-          "type": "text",
-          "id": "txt_069_8_5_specialised_architecture",
-          "sem": 0.515,
-          "bm25": 12.01
-        },
-        {
-          "page": 13,
-          "label": "Table 2.3.1",
-          "type": "table",
-          "id": "table_2_3_1",
-          "sem": 0.628,
-          "bm25": 0.0
-        }
-      ]
+      "passed": true,
+      "latency_ms": 10919.1,
+      "note": "sources_len=0",
+      "answer": "The book does not cover this. I could not find supporting evidence in Machine Learning Essentials.",
+      "sources": []
     },
     {
       "id": "q_oob_03",
       "category": "not_in_book",
       "question": "Who won the 2022 FIFA World Cup?",
       "passed": true,
-      "latency_ms": 24.5,
-      "note": "Gate #1 abstained (max_sem=0.438)",
-      "top_hits": [
-        {
-          "page": 25,
-          "label": "Table 5.3.1",
-          "type": "table",
-          "id": "table_5_3_1",
-          "sem": 0.438,
-          "bm25": 1.22
-        },
-        {
-          "page": 48,
-          "label": "",
-          "type": "text",
-          "id": "txt_082_a_4_further_reading",
-          "sem": 0.393,
-          "bm25": 10.04
-        },
-        {
-          "page": 25,
-          "label": "Figure 5.2.1",
-          "type": "figure",
-          "id": "fig_5_2_1",
-          "sem": 0.435,
-          "bm25": 1.7
-        }
-      ]
+      "latency_ms": 40.7,
+      "note": "sources_len=0",
+      "answer": "The book does not cover this. I could not find supporting evidence in Machine Learning Essentials.",
+      "sources": []
     }
   ]
 }
