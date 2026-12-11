@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 from app.config import Settings
 from app.llm.client import LLMClient, LLMInvalidResponseError, LLMUnavailableError
@@ -82,6 +85,15 @@ def _get_state() -> AppState:
         state = AppState()
         app.state.rag = state
     return state
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def web_ui() -> HTMLResponse:
+    """Serve the simple interactive chat UI."""
+    html_path = STATIC_DIR / "index.html"
+    if not html_path.exists():
+        raise HTTPException(status_code=404, detail="Web UI not found")
+    return HTMLResponse(content=html_path.read_text(encoding="utf-8"))
 
 
 @app.get("/health", response_model=HealthResponse)

@@ -32,10 +32,13 @@ LLM_MODEL=openai/gpt-oss-120b
 ```
 *(Or set `LLM_PROVIDER=gemini` and `LLM_MODEL=gemini-2.0-flash`, or `LLM_BASE_URL=http://localhost:11434/v1` for local Ollama.)*
 
-### 3. Run the API Server
+### 3. Run the API Server & Web Chat UI
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+- **Web Chat UI:** Open `http://127.0.0.1:8000/` in your browser for an interactive chat interface with sample prompts and citation badges.
+- **API Docs (Swagger UI):** Open `http://127.0.0.1:8000/docs`.
 
 Verify health:
 ```bash
