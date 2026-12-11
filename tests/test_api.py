@@ -46,6 +46,9 @@ def _client_with_mock_llm(retriever: HybridRetriever, mock_generate_json) -> Tes
 
 def test_validation_empty_and_oversized():
     with TestClient(app) as client:
+        ui = client.get("/")
+        assert ui.status_code == 200
+        assert "Machine Learning Essentials" in ui.text
         assert client.post("/ask", json={"question": ""}).status_code == 422
         assert client.post("/ask", json={"question": "   \n\t  "}).status_code == 422
         assert client.post("/ask", json={"question": "a" * 1001}).status_code == 422
