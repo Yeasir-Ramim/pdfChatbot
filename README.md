@@ -116,6 +116,21 @@ python -m ingest.build_index
 
 ---
 
+## Pipeline Architecture & Evaluation Summary
+
+### Architecture
+- **Offline Ingestion (`ingest/`):** `inspect_pdf.py` (PyMuPDF layout & inventory) → `extract_tables.py` (booktabs rule clustering + 5.3.1 grid) + `extract_formulas.py` + `extract_text.py` + `describe_figures.py` → `chunker.py` (`data/chunks.jsonl`, 151 chunks) → `build_index.py` (`data/index/faiss.index` + `bm25.pkl`).
+- **Online Query (`app/`):** `POST /ask` → Pydantic validation (`AskRequest`) → `router.py` (`decision_tree` / `calculation` / `lookup`) + `retriever.py` (FAISS + BM25 RRF) → `abstain.py` Gate #1 → `tree_evaluator.py` / `calculator.py` / `LLMClient` → Gate #2 → deduplicated `Source[]` (`AskResponse`).
+
+### Verification Results
+- **`python -m pytest -v`:** **12 / 12 passed** (API validation, error status codes `422`/`500`/`502`/`503`, calculator & decision tree unit tests, chunker invariants, and mocked-LLM end-to-end checks).
+- **`python -m eval.run_eval --mode api --delay 1.5`** (live against Groq `openai/gpt-oss-120b` across 29 questions):
+  - **27 / 29 (93.1%)** automated keyword + source match
+  - **29 / 29 (100.0%)** exact PDF page & label citations
+  - **0 / 3** out-of-book hallucinations (`sources: []`)
+
+---
+
 ## Known Limitations
 1. **Free-tier Groq model availability & latency:** `llama-3.3-70b-versatile` returned `404 model_not_found` on the current Groq account, so the default Groq model was confirmed against `/v1/models` and set to `openai/gpt-oss-120b` (average live `/ask` latency `~8.5 s` across the 29-question benchmark due to reasoning tokens + rate-limit spacing).
 2. **Gate #1 semantic threshold vs. CS/ML-adjacent out-of-book queries:** Queries using ML/CS terminology not covered in the book (e.g. Transformers or Dijkstra's algorithm) score `0.64–0.69` in `bge-small-en-v1.5` and pass Gate #1, relying on Gate #2 (the LLM context gate) to abstain (`3/3` out-of-book abstained end-to-end).
